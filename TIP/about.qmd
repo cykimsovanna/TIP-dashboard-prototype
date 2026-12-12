@@ -1,0 +1,38 @@
+---
+title: "Method and data"
+---
+
+## What this site is
+
+A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Houston, Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers' Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs.
+
+## Where the data comes from
+
+| Dataset | Source | Refresh |
+|---|---|---|
+| Service organizations | MIRDC's preliminary survey list, then each organization's own pages | Weekly |
+| Taiwanese investments | Company announcements and news reports, linked per row | Daily |
+| News | Public news and official pages, linked per item | Daily |
+
+Collection is done by scheduled Claude sessions that follow `agent/PLAYBOOK.md` in the repository. Each change is a commit, so the history of every row can be traced.
+
+## How to read the directory
+
+- **Core / Other potential** follows MIRDC's first-edition list: 26 core organizations and 12 other potential ones.
+- **Verified** means the address, a phone number or general email, and the website were confirmed on the organization's own pages, with the page and date recorded. Until then, map positions are approximate.
+- **L1 to L5** is MIRDC's engagement scale: L1 initial survey, L2 contact obtained, L3 interview done, L4 referral mechanism set up, L5 plant setup facilitated.
+- A listing reflects the survey's scope. It is not a confirmed partnership or an endorsement.
+
+## Public data and member data
+
+This site and its repository hold general data only: organization names, categories, office locations and switchboard-level contact details. Named contacts, interview notes and referral status are member data. They are stored separately and are not published here.
+
+## Seven service categories
+
+1. Government investment promotion and investment
+2. Legal, accounting and tax
+3. Industrial real estate and park development
+4. Engineering design and plant construction
+5. Infrastructure and environmental compliance
+6. Talent and manufacturing technology
+7. Logistics, customs and financial services

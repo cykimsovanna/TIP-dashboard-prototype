@@ -1,0 +1,101 @@
+---
+pagetitle: "Houston plant-setup resource dashboard | Taiwan Industrial  Park in US"
+page-layout: custom
+include-in-header:
+  text: |
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
+    <script src="assets/vendor/plotly-basic.min.js"></script>
+include-before-body: _data.html
+include-after-body:
+  text: |
+    <script src="assets/app.js"></script>
+---
+
+```{=html}
+<div id="tstp">
+  <header class="tp-head">
+    <div>
+      <div class="tp-eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n="title"></h1>
+      <p class="tp-sub" data-i18n="subtitle"></p>
+    </div>
+    <div class="tp-head-side">
+      <div class="tp-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="zh">繁中</button>
+      </div>
+      <div class="tp-stamp"><span data-i18n="updated"></span> <b id="tp-built"></b></div>
+    </div>
+  </header>
+
+  <div class="tp-banner" id="tp-banner" data-i18n="seedNote"></div>
+
+  <section class="tp-kpis" id="tp-kpis"></section>
+
+  <section class="tp-filters">
+    <div class="tp-chips" id="tp-cats"></div>
+    <div class="tp-filter-row">
+      <input type="search" id="tp-q" autocomplete="off">
+      <select id="tp-tier" aria-label="Tier"></select>
+      <label class="tp-check"><input type="checkbox" id="tp-layer-prov" checked> <span class="tp-dot tp-dot-prov"></span><span data-i18n="layerProviders"></span></label>
+      <label class="tp-check"><input type="checkbox" id="tp-layer-inv" checked> <span class="tp-dot tp-dot-inv"></span><span data-i18n="layerInvestments"></span></label>
+      <button type="button" class="tp-btn" id="tp-export" data-i18n="exportCsv"></button>
+    </div>
+  </section>
+
+  <section class="tp-main">
+    <div class="tp-card tp-mapcard">
+      <div id="tp-map"></div>
+      <div class="tp-maplegend">
+        <span><span class="tp-dot tp-dot-prov"></span><span data-i18n="legendProvider"></span></span>
+        <span><span class="tp-dot tp-dot-inv"></span><span data-i18n="legendInvestment"></span></span>
+        <span class="tp-muted" data-i18n="legendApprox"></span>
+      </div>
+    </div>
+    <div class="tp-card tp-listcard">
+      <div class="tp-cardhead"><h2 data-i18n="directory"></h2><span class="tp-count" id="tp-count"></span></div>
+      <div id="tp-list"></div>
+    </div>
+  </section>
+
+  <section class="tp-row3">
+    <div class="tp-card">
+      <div class="tp-cardhead"><h2 data-i18n="chartCats"></h2></div>
+      <div id="tp-chart-cats" class="tp-chart"></div>
+    </div>
+    <div class="tp-card">
+      <div class="tp-cardhead"><h2 data-i18n="pipeline"></h2></div>
+      <div id="tp-pipeline"></div>
+      <div class="tp-cardhead" style="margin-top:18px"><h2 data-i18n="chartNews"></h2></div>
+      <div id="tp-chart-news" class="tp-chart tp-chart-sm"></div>
+      <div class="tp-muted tp-small" id="tp-news-undated"></div>
+    </div>
+  </section>
+
+  <section class="tp-row2">
+    <div class="tp-card">
+      <div class="tp-cardhead"><h2 data-i18n="news"></h2><div class="tp-chips tp-chips-sm" id="tp-topics"></div></div>
+      <div id="tp-news"></div>
+    </div>
+    <div class="tp-card">
+      <div class="tp-cardhead"><h2 data-i18n="investments"></h2></div>
+      <div id="tp-inv"></div>
+    </div>
+  </section>
+
+  <section class="tp-card tp-members">
+    <div class="tp-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <div>
+      <h2 data-i18n="membersTitle"></h2>
+      <p data-i18n="membersBody"></p>
+      <ul id="tp-members-list"></ul>
+    </div>
+  </section>
+
+  <footer class="tp-foot" data-i18n="footer"></footer>
+</div>
+```
