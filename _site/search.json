@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Method and data",
+    "section": "",
+    "text": "A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Houston, Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs."
+  },
+  {
+    "objectID": "about.html#what-this-site-is",
+    "href": "about.html#what-this-site-is",
+    "title": "Method and data",
+    "section": "",
+    "text": "A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Houston, Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs."
+  },
+  {
+    "objectID": "about.html#where-the-data-comes-from",
+    "href": "about.html#where-the-data-comes-from",
+    "title": "Method and data",
+    "section": "Where the data comes from",
+    "text": "Where the data comes from\n\n\n\n\n\n\n\n\nDataset\nSource\nRefresh\n\n\n\n\nService organizations\nMIRDC’s preliminary survey list, then each organization’s own pages\nWeekly\n\n\nTaiwanese investments\nCompany announcements and news reports, linked per row\nDaily\n\n\nNews\nPublic news and official pages, linked per item\nDaily\n\n\n\nCollection is done by scheduled Claude sessions that follow agent/PLAYBOOK.md in the repository. Each change is a commit, so the history of every row can be traced."
+  },
+  {
+    "objectID": "about.html#how-to-read-the-directory",
+    "href": "about.html#how-to-read-the-directory",
+    "title": "Method and data",
+    "section": "How to read the directory",
+    "text": "How to read the directory\n\nCore / Other potential follows MIRDC’s first-edition list: 26 core organizations and 12 other potential ones.\nVerified means the address, a phone number or general email, and the website were confirmed on the organization’s own pages, with the page and date recorded. Until then, map positions are approximate.\nL1 to L5 is MIRDC’s engagement scale: L1 initial survey, L2 contact obtained, L3 interview done, L4 referral mechanism set up, L5 plant setup facilitated.\nA listing reflects the survey’s scope. It is not a confirmed partnership or an endorsement."
+  },
+  {
+    "objectID": "about.html#public-data-and-member-data",
+    "href": "about.html#public-data-and-member-data",
+    "title": "Method and data",
+    "section": "Public data and member data",
+    "text": "Public data and member data\nThis site and its repository hold general data only: organization names, categories, office locations and switchboard-level contact details. Named contacts, interview notes and referral status are member data. They are stored separately and are not published here."
+  },
+  {
+    "objectID": "about.html#seven-service-categories",
+    "href": "about.html#seven-service-categories",
+    "title": "Method and data",
+    "section": "Seven service categories",
+    "text": "Seven service categories\n\nGovernment investment promotion and investment\nLegal, accounting and tax\nIndustrial real estate and park development\nEngineering design and plant construction\nInfrastructure and environmental compliance\nTalent and manufacturing technology\nLogistics, customs and financial services"
+  }
+]

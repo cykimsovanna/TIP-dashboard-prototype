@@ -1,7 +1,7 @@
 project:
   type: website
   output-dir: _site
-  pre-render: python3 scripts/build_data.py
+  pre-render: python scripts/build_data.py
   render:
     - index.qmd
     - about.qmd
