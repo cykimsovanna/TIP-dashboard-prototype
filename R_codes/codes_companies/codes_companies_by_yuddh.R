@@ -32,49 +32,43 @@ View(companies_area2)
 ## Adding and verifying
 library(tidyverse)
 
-## Retrieving existing Area 2 dataset
-companies_area2 <- read_csv(
-  "data/data_companies/companies_area2.csv",
+# ==============================================================================
+# Area 5: Batch 01
+
+## Retrieving existing Area 5 dataset
+companies_area5 <- read_csv(
+  "data/data_companies/companies_area5.csv",
   col_types = cols(.default = col_character())
 )
 
-## Retrieving Batch 03
-companies_area2_batch03 <- read_csv(
-  "C:/Users/chakr/Downloads/companies_area2_batch03.csv",
+## Retrieving verified Batch 01
+companies_area5_batch01 <- read_csv(
+  "C:/Users/chakr/Downloads/companies_area5_batch01.csv",
   col_types = cols(.default = col_character())
 )
 
 ## Checking column consistency
 stopifnot(
   identical(
-    names(companies_area2),
-    names(companies_area2_batch03)
+    names(companies_area5),
+    names(companies_area5_batch01)
   )
 )
 
-## Combining datasets
-companies_area2 <- bind_rows(
-  companies_area2,
-  companies_area2_batch03
+## Updating existing records and inserting new records
+companies_area5 <- rows_upsert(
+  companies_area5,
+  companies_area5_batch01,
+  by = "id"
 )
 
 ## Checking integrity
-dim(companies_area2)
-anyDuplicated(companies_area2$id)
-table(companies_area2$verified)
-View(companies_area2)
+dim(companies_area5)
+anyDuplicated(companies_area5$id)
+table(companies_area5$verified)
+View(companies_area5)
 
-## Checking data integrity before export
-stopifnot(
-  nrow(companies_area2) == 15,
-  ncol(companies_area2) == 27,
-  anyDuplicated(companies_area2$id) == 0,
-  all(companies_area2$verified == "yes")
-)
-
-## Exporting the completed Area 2 dataset
-write_csv(
-  companies_area2,
-  "data/data_companies/companies_area2.csv",
-  na = ""
-)
+dim(read_csv(
+  "data/data_companies/companies_area5.csv",
+  col_types = cols(.default = col_character())
+))
