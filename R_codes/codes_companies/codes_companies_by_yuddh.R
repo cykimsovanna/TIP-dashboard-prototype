@@ -30,16 +30,10 @@ dim(companies_area2)
 View(companies_area2)
 
 ## Adding and verifying
-companies_area2 <- companies_area2 %>%
-  rows_update(
-    tibble(
-      id = "bakerbotts",
-      email = NA_character_,
-      notes = "No general email address found. Online contact form available."
-    ),
-    by = "id"
-  )
+companies_area2 <- read_csv(
+  "data/data_companies/companies_area2.csv",
+  col_types = cols(.default = col_character())
+)
 
-companies_area2 %>%
-  filter(id == "bakerbotts") %>%
-  View()
+dim(companies_area2)
+View(companies_area2)
