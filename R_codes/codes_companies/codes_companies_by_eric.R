@@ -1,4 +1,4 @@
-# Geocoding for Eric's areas (1, 7, 8, 9)
+# Geocoding for Eric's areas (1, 3, 7, 8, 9)
 # ------------------------------------------------------------------
 # What it does: fills lat / lon for rows that have a street address
 # but no coordinates yet. Rows that already have lat / lon are not
@@ -15,7 +15,7 @@ if (!requireNamespace("tidygeocoder", quietly = TRUE)) {
   install.packages("tidygeocoder")
 }
 
-areas <- c(1, 7, 8, 9)
+areas <- c(1, 3, 7, 8, 9)
 dir_companies <- "data/data_companies"
 if (!dir.exists(dir_companies)) {
   stop("Folder data/data_companies not found. Set the working directory to the project root first.")
