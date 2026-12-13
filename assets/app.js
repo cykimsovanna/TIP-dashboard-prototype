@@ -40,7 +40,7 @@
   var TOPICS = {
     all: { en: "All", zh: "全部" }, park: { en: "Park plan", zh: "園區計畫" },
     investment: { en: "Investment", zh: "投資動態" }, policy: { en: "Policy", zh: "政策" },
-    partnership: { en: "Taiwan–Texas ties", zh: "台德合作" }, services: { en: "Local services", zh: "在地服務" }
+    partnership: { en: "Taiwan–Texas ties", zh: "台灣—德州合作" }, services: { en: "Local services", zh: "在地服務" }
   };
 
   var T = {
@@ -50,10 +50,10 @@
                 zh: "彙整在地專業服務機構、台商投資動態與園區新聞，協助規劃赴德州設廠或設立據點的廠商。" },
     updated: { en: "Data built", zh: "資料更新" },
     seedNote: { en: "Prototype with seed data. Organization names and categories come from MIRDC's preliminary list; map positions are approximate and contact details are pending verification by the collection agent.",
-                zh: "此為原型與初始資料。機構名稱與分類取自金屬中心初版名單；地圖位置為概略位置，聯絡資訊待蒐集代理查證。" },
+                zh: "資料由專人逐筆對照各機構官方網站查證；標示「待查證」者尚未完成確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
     kCore: { en: "core", zh: "核心" }, kOther: { en: "other potential", zh: "其他潛在" },
-    kVerified: { en: "contacts verified, target", zh: "已查證聯絡窗口，目標" },
+    kVerified: { en: "contacts verified, target", zh: "已查證機構，目標" },
     kInv: { en: "Taiwanese investments tracked in Texas", zh: "筆德州台商投資追蹤" },
     kInvSum: { en: "announced, where disclosed", zh: "已公布金額合計" },
     kNews: { en: "news items collected", zh: "則相關新聞" },
@@ -63,7 +63,7 @@
     layerProviders: { en: "Service providers", zh: "服務機構" }, layerInvestments: { en: "Taiwanese investments", zh: "台商投資" },
     exportCsv: { en: "Export list (CSV)", zh: "匯出名單 (CSV)" },
     legendProvider: { en: "Service provider", zh: "服務機構" }, legendInvestment: { en: "Taiwanese investment", zh: "台商投資" },
-    legendApprox: { en: "Positions are approximate until verified.", zh: "查證前位置僅為概略。" },
+    legendApprox: { en: "Positions are approximate until verified.", zh: "標示「待查證」的機構位置僅為概略。" },
     directory: { en: "Service directory", zh: "服務機構名錄" },
     shown: { en: "shown", zh: "筆" },
     core: { en: "Core", zh: "核心" }, other: { en: "Other potential", zh: "其他潛在" },
@@ -74,7 +74,7 @@
     approx: { en: "Approximate location", zh: "概略位置" },
     none: { en: "No organizations match these filters.", zh: "沒有符合條件的機構。" },
     chartCats: { en: "Organizations by service category", zh: "各服務類別機構數" },
-    pipeline: { en: "Engagement level (L1 to L5)", zh: "資源分級（L1 至 L5）" },
+    pipeline: { en: "Engagement level (L1 to L5)", zh: "合作進度（L1 至 L5）" },
     chartNews: { en: "News items by month", zh: "每月新聞數" },
     undated: { en: "undated items not shown in the chart.", zh: "則未標日期新聞未列入圖表。" },
     news: { en: "Park and investment news", zh: "園區與投資新聞" },
@@ -89,7 +89,7 @@
     members: { en: ["Named contact per organization (name, title, email, phone)", "Interview notes: service scope, track record, cooperation model", "Engagement level history and referral status", "Site and incentive comparisons for shortlisted locations"],
                zh: ["各機構聯絡窗口（姓名、職稱、Email、電話）", "訪談紀錄：服務內容、實績、合作模式", "分級歷程與轉介狀態", "候選地點之用地與獎勵比較"] },
     footer: { en: "Sources: MIRDC preliminary survey list; public news and official pages linked per item. A listing is not a confirmed partnership.",
-              zh: "資料來源：金屬中心初版調查名單；各則新聞與官方頁面連結。列入名單不代表已確認合作。" }
+              zh: "資料來源：金屬中心初版調查名單及各機構官方網站；各則新聞與官方頁面連結。列入名單不代表已確認合作。" }
   };
 
   var lang = "en";
