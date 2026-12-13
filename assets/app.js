@@ -53,7 +53,7 @@
                 zh: "資料由專人逐筆對照各機構官方網站查證；標示「待查證」者尚未完成確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
     kCore: { en: "core", zh: "核心" }, kOther: { en: "other potential", zh: "其他潛在" },
-    kVerified: { en: "contacts verified, target", zh: "已查證機構，目標" },
+    kVerified: { en: "organizations verified", zh: "已查證機構" },
     kInv: { en: "Taiwanese investments tracked in Texas", zh: "筆德州台商投資追蹤" },
     kInvSum: { en: "announced, where disclosed", zh: "已公布金額合計" },
     kNews: { en: "news items collected", zh: "則相關新聞" },
@@ -141,13 +141,13 @@
     var n = D.companies.length;
     var core = D.companies.filter(function (c) { return c.tier === "core"; }).length;
     var ver = D.companies.filter(function (c) { return c.verified === "yes"; }).length;
-    var target = D.targets.contacts;
+    var target = n;
     var sum = D.investments.reduce(function (a, i) { return a + (i.amount_usd_m || 0); }, 0);
     var dated = D.news.map(function (x) { return x.date; }).filter(Boolean).sort();
     var latest = dated.length ? dated[dated.length - 1] : "–";
     $("tp-kpis").innerHTML =
       '<div class="tp-kpi"><div class="v">' + n + '</div><div class="l">' + esc(t("kOrgs")) + " · " + core + " " + esc(t("kCore")) + " + " + (n - core) + " " + esc(t("kOther")) + "</div></div>" +
-      '<div class="tp-kpi" style="border-top-color:var(--teal)"><div class="v">' + ver + " <small>/ " + target + '</small></div><div class="l">' + esc(t("kVerified")) + " " + target +
+      '<div class="tp-kpi" style="border-top-color:var(--teal)"><div class="v">' + ver + " <small>/ " + target + '</small></div><div class="l">' + esc(t("kVerified")) +
         '</div><div class="tp-meter" role="img" aria-label="' + ver + " / " + target + '"><i style="width:' + Math.min(100, Math.round(100 * ver / target)) + '%"></i></div></div>' +
       '<div class="tp-kpi" style="border-top-color:var(--orange)"><div class="v">' + D.investments.length + '</div><div class="l">' + esc(t("kInv")) + " · " + esc(money(sum)) + " " + esc(t("kInvSum")) + "</div></div>" +
       '<div class="tp-kpi" style="border-top-color:var(--navy)"><div class="v">' + D.news.length + '</div><div class="l">' + esc(t("kNews")) + " · " + esc(t("kNewsLatest")) + " " + esc(latest) + "</div></div>";
@@ -166,9 +166,10 @@
     var cat = CAT[c.category];
     var contact = [];
     var web = safeUrl(c.website);
-    if (c.phone) { contact.push(esc(t("phone")) + ": " + esc(c.phone)); }
-    if (c.email) { contact.push(esc(t("email")) + ": " + esc(c.email)); }
-    if (c.address) { contact.push(esc(t("address")) + ": " + esc(c.address)); }
+    var sep = lang === "zh" ? "：" : ": ";
+    if (c.phone) { contact.push("<span>" + esc(t("phone")) + sep + esc(c.phone) + "</span>"); }
+    if (c.email) { contact.push("<span>" + esc(t("email")) + sep + esc(c.email) + "</span>"); }
+    if (c.address) { contact.push("<span>" + esc(t("address")) + sep + esc(c.address) + "</span>"); }
     if (web) { contact.push('<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a>"); }
     if (!c.phone && !c.email && !c.address) { contact.push('<span class="tp-muted">' + esc(t("contactPending")) + "</span>"); }
     contact.push('<span class="tp-muted">' + esc(t("namedContact")) + "</span>");
