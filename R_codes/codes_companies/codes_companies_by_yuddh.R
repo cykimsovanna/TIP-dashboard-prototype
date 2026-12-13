@@ -115,3 +115,4 @@ write_csv(
 
 unique(companies_compiled$service_chinese)
 dim(companies_compiled)
+name(companies_compiled)
