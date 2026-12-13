@@ -28,9 +28,13 @@ REQUIRED = {
     "news.csv": ["id", "source", "topic", "title_en", "url"],
 }
 
-
 def read(name):
-    with open(DATA / name, newline="", encoding="utf-8") as fh:
+    if name == "companies.csv":
+        path = DATA / "data_companies" / "companies_compiled.csv"
+    else:
+        path = DATA / name
+
+    with open(path, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     return rows
 
