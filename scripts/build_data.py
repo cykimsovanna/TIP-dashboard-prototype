@@ -14,7 +14,17 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-CATEGORIES = ["gov", "legal", "realestate", "engineering", "infra", "talent", "logistics"]
+CATEGORIES = [
+    "gov",
+    "legal",
+    "realestate",
+    "engineering",
+    "infra",
+    "talent",
+    "logistics",
+    "texas_agencies",
+    "taiwan_agencies"
+]
 TIERS = ["core", "other"]
 LEVELS = ["L1", "L2", "L3", "L4", "L5"]
 TOPICS = ["park", "investment", "policy", "partnership", "services"]

@@ -174,3 +174,23 @@ write_csv(
 )
 
 View(companies_compiled)
+
+
+## Fixing Areas 8 and 9
+companies_compiled <- companies_compiled %>%
+  mutate(
+    category = case_when(
+      domain == "8" ~ "texas_agencies",
+      domain == "9" ~ "taiwan_agencies",
+      TRUE ~ category
+    )
+  )
+
+companies_compiled %>%
+  count(domain, category)
+
+write_csv(
+  companies_compiled,
+  "data/data_companies/companies_compiled.csv",
+  na = ""
+)
