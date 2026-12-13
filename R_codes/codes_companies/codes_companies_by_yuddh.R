@@ -115,4 +115,62 @@ write_csv(
 
 unique(companies_compiled$service_chinese)
 dim(companies_compiled)
-name(companies_compiled)
+names(companies_compiled)
+
+
+## Adding Areas 8 and 9
+companies_compiled <- bind_rows(
+  companies_compiled %>%
+    mutate(across(everything(), as.character)),
+  
+  read_csv("data/data_companies/companies_area8.csv",
+           col_types = cols(.default = col_character())),
+  
+  read_csv("data/data_companies/companies_area9.csv",
+           col_types = cols(.default = col_character()))
+)
+
+dim(companies_compiled)
+
+companies_compiled <- companies_compiled %>%
+  mutate(
+    status = str_to_lower(str_trim(status)),
+    verified = str_to_lower(str_trim(verified)),
+    service_chinese = str_to_lower(str_trim(service_chinese)),
+    
+    service_chinese = case_when(
+      service_chinese %in% c("unknown", "need inquiry") ~ "Need inquiry",
+      TRUE ~ service_chinese
+    ),
+    
+    lat = round(as.numeric(lat), 6),
+    lon = round(as.numeric(lon), 6)
+  )
+
+# Check duplicates
+companies_compiled %>%
+  count(id) %>%
+  filter(n > 1)
+
+# Check verification status
+companies_compiled %>%
+  count(domain, verified)
+
+# Check dimensions
+dim(companies_compiled)
+
+# Validate
+stopifnot(
+  nrow(companies_compiled) == 88,
+  ncol(companies_compiled) == 27,
+  !anyNA(companies_compiled$id),
+  anyDuplicated(companies_compiled$id) == 0
+)
+
+write_csv(
+  companies_compiled,
+  "data/data_companies/companies_compiled.csv",
+  na = ""
+)
+
+View(companies_compiled)
