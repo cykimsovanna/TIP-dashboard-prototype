@@ -35,7 +35,6 @@ include-after-body:
   <section class="tp-kpis" id="tp-kpis"></section>
 
   <section class="tp-filters">
-    <div class="tp-chips" id="tp-cats"></div>
     <div class="tp-filter-row">
       <input type="search" id="tp-q" autocomplete="off">
       <select id="tp-tier" aria-label="Tier"></select>
@@ -44,6 +43,12 @@ include-after-body:
       <button type="button" class="tp-btn" id="tp-export" data-i18n="exportCsv"></button>
     </div>
   </section>
+
+<div class="tp-workspace">
+  <details class="tp-sidebar" id="tp-sidebar">
+    <summary data-i18n="catsLabel"></summary>
+    <div class="tp-chips" id="tp-cats"></div>
+  </details>
 
   <section class="tp-main">
     <div class="tp-card tp-mapcard">
@@ -55,10 +60,33 @@ include-after-body:
       </div>
     </div>
     <div class="tp-card tp-listcard">
-      <div class="tp-cardhead"><h2 data-i18n="directory"></h2><span class="tp-count" id="tp-count"></span></div>
-      <div id="tp-list"></div>
+
+  <div class="tp-tabs">
+    <button type="button" data-tab="directory"
+      data-i18n="directory" aria-pressed="true"></button>
+    <button type="button" data-tab="investments"
+      data-i18n="investments" aria-pressed="false"></button>
+    <button type="button" data-tab="news"
+      data-i18n="news" aria-pressed="false"></button>
+  </div>
+
+  <div class="tp-panel" id="tp-panel-directory">
+    <div class="tp-cardhead">
+      <span class="tp-count" id="tp-count"></span>
     </div>
-  </section>
+    <div id="tp-list"></div>
+  </div>
+
+  <div class="tp-panel" id="tp-panel-investments" hidden>
+    <div id="tp-inv"></div>
+  </div>
+
+  <div class="tp-panel" id="tp-panel-news" hidden>
+    <div class="tp-chips tp-chips-sm" id="tp-topics"></div>
+    <div id="tp-news"></div>
+  </div>
+
+</div>
 
   <section class="tp-row3">
     <div class="tp-card">
@@ -71,17 +99,6 @@ include-after-body:
       <div class="tp-cardhead" style="margin-top:18px"><h2 data-i18n="chartNews"></h2></div>
       <div id="tp-chart-news" class="tp-chart tp-chart-sm"></div>
       <div class="tp-muted tp-small" id="tp-news-undated"></div>
-    </div>
-  </section>
-
-  <section class="tp-row2">
-    <div class="tp-card">
-      <div class="tp-cardhead"><h2 data-i18n="news"></h2><div class="tp-chips tp-chips-sm" id="tp-topics"></div></div>
-      <div id="tp-news"></div>
-    </div>
-    <div class="tp-card">
-      <div class="tp-cardhead"><h2 data-i18n="investments"></h2></div>
-      <div id="tp-inv"></div>
     </div>
   </section>
 

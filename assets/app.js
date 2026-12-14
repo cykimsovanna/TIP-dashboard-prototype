@@ -333,6 +333,30 @@
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     initMap();
     renderAll(true);
+    $("tp-sidebar").addEventListener("toggle", function () {
+  requestAnimationFrame(function () {
+    map.invalidateSize();
+  });
+});
+
+document.querySelectorAll("#tstp .tp-tabs button")
+  .forEach(function (button) {
+    button.addEventListener("click", function () {
+      var tab = button.getAttribute("data-tab");
+
+      document.querySelectorAll("#tstp .tp-tabs button")
+        .forEach(function (b) {
+          b.setAttribute("aria-pressed",
+            String(b === button));
+        });
+
+      document.querySelectorAll("#tstp .tp-panel")
+        .forEach(function (panel) {
+          panel.hidden = panel.id !== "tp-panel-" + tab;
+        });
+    });
+  });
+  
     document.querySelector("#tstp .tp-lang").addEventListener("click", function (e) {
       var b = e.target.closest("button[data-lang]"); if (!b) { return; }
       lang = b.getAttribute("data-lang");
