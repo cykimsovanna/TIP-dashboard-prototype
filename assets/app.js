@@ -25,9 +25,16 @@
       szh: "人才招募與派遣；製造技術輔導；產業人才培訓與在地就業資源" },
     { id: "logistics", en: "Logistics, customs and finance", zh: "物流、通關及金融服務",
       sen: "Sea and air freight and port services; Foreign Trade Zone (FTZ); warehousing and supply chain; corporate finance and insurance",
-      szh: "海空運與港口服務；自由貿易區(FTZ)；倉儲物流與供應鏈；企業融資與保險" }
+      szh: "海空運與港口服務；自由貿易區(FTZ)；倉儲物流與供應鏈；企業融資與保險" },
+    { id: "texas_agencies", en: "Local economic development organizations", zh: "地方經濟發展組織",
+      sen: "City and county economic development offices; local incentives and site information; introductions to local partners",
+      szh: "市、郡經濟發展單位；地方獎勵與用地資訊；在地夥伴引介" },
+    { id: "taiwan_agencies", en: "Taiwan offices and Taiwanese business groups", zh: "台灣駐外單位與台商組織",
+      sen: "Taiwan government offices in Texas; trade and investment support; Taiwanese chambers of commerce",
+      szh: "台灣駐德州政府單位；貿易與投資協助；台灣商會" }
   ];
   var CAT = {}; CATS.forEach(function (c) { CAT[c.id] = c; });
+  function catOf(c) { return CAT[c.category] || { id: c.category, en: c.category || "", zh: c.category || "", sen: "", szh: "" }; }
 
   var LEVELS = [
     { id: "L1", en: "Initial survey", zh: "初步盤查", bg: "#C9DAF0", dark: false },
@@ -114,7 +121,7 @@
       if (cats.length && cats.indexOf(c.category) < 0) { return false; }
       if (state.tier !== "all" && c.tier !== state.tier) { return false; }
       if (q) {
-        var cat = CAT[c.category];
+        var cat = catOf(c);
         var hay = [c.name, c.city, c.area, cat.en, cat.zh, cat.sen, cat.szh].join(" ").toLowerCase();
         if (hay.indexOf(q) < 0) { return false; }
       }
@@ -163,7 +170,7 @@
 
   /* ---------- directory ---------- */
   function orgHtml(c) {
-    var cat = CAT[c.category];
+    var cat = catOf(c);
     var contact = [];
     var web = safeUrl(c.website);
     var sep = lang === "zh" ? "：" : ": ";
@@ -204,7 +211,7 @@
     if (state.prov) {
       filtered().forEach(function (c) {
         if (c.lat == null || c.lon == null) { return; }
-        var cat = CAT[c.category], web = safeUrl(c.website);
+        var cat = catOf(c), web = safeUrl(c.website);
         var m = L.marker([c.lat, c.lon], { icon: icon("prov", state.sel === c.id), title: c.name, keyboard: true });
         m.bindPopup("<b>" + esc(c.name) + "</b><br>" + esc(cat[lang]) + "<br>" + esc([c.area, c.city, c.state].filter(Boolean).join(", ")) +
           "<br><span style='color:#55627A'>" + esc(c.verified === "yes" ? t("verified") : t("approx") + " · " + t("pending")) + "</span>" +
@@ -303,7 +310,7 @@
     var cols = ["name", "category", "tier", "level", "area", "city", "state", "address", "phone", "email", "website", "verified", "last_checked", "source_url"];
     var lines = [cols.join(",")].concat(filtered().map(function (c) {
       return cols.map(function (k) {
-        var v = k === "category" ? CAT[c.category].en : (c[k] == null ? "" : String(c[k]));
+        var v = k === "category" ? catOf(c).en : (c[k] == null ? "" : String(c[k]));
         return '"' + v.replace(/"/g, '""') + '"';
       }).join(",");
     }));
