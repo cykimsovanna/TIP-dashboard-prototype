@@ -16,7 +16,7 @@ title: "Staff review"
 
 | Step | Who | What happens |
 |---|---|---|
-| 1. Propose | AI | Searches on a schedule, opens each page, and adds candidate rows to the review queue. It cannot add anything to the dashboard. |
+| 1. Propose | AI | Searches for news, opens each page, and adds candidate rows to the review queue. It cannot add anything to the dashboard. |
 | 2. Check | Team member, signed in | Opens the source link and compares the row with the page (date, place, amount). |
 | 3. Approve or reject | Team member, signed in | Approves the row, or rejects it with a reason. The decision and the reviewer's name are recorded in the run log. |
 | 4. Publish | Automatic | The approved row moves into the dashboard data. The data check runs and the site rebuilds. |
@@ -25,7 +25,13 @@ title: "Staff review"
 
 | 步驟 | 誰 | 做什麼 |
 |---|---|---|
-| 1. 提案 | AI | 定期搜尋、開啟每個頁面，把候選資料放進待審核清單。AI 無法直接把資料加進儀表板。 |
+| 1. 提案 | AI | 搜尋新聞、開啟每個頁面，把候選資料放進待審核清單。AI 無法直接把資料加進儀表板。 |
 | 2. 核對 | 已登入的團隊成員 | 開啟來源連結，對照日期、地點、金額是否與頁面一致。 |
 | 3. 核准或退回 | 已登入的團隊成員 | 核准該筆資料，或註明原因退回。決定與審核者姓名會寫入執行紀錄。 |
 | 4. 發布 | 自動 | 核准的資料移入儀表板資料，自動檢查後網站重新產生。 |
+
+## Status / 目前狀態
+
+For now a team member starts each AI search by hand. Running it automatically every day is planned and not yet turned on.
+
+目前每次 AI 搜尋都由團隊成員手動啟動。每日自動執行是規劃中的功能，尚未啟用。
