@@ -1,12 +1,32 @@
 ---
 title: "Method and data"
+toc: false
 ---
 
-## What this site is
+```{=html}
+<style>
+#tip-method-switch { display: flex; justify-content: flex-end; margin: 0 0 1rem; }
+#tip-method-switch .tip-lang { display: inline-flex; border: 1px solid #D8DFEA; border-radius: 4px; overflow: hidden; background: white; }
+#tip-method-switch button { border: 0; background: transparent; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; color: #55627A; cursor: pointer; }
+#tip-method-switch button[aria-pressed="true"] { background: #0C2340; color: white; }
+#tip-method-switch button:focus-visible { outline: 2px solid #1F5FA8; outline-offset: -3px; }
+#tip-method-switch[hidden], #tip-method-en[hidden], #tip-method-zh[hidden] { display: none !important; }
+</style>
+<div id="tip-method-switch" hidden>
+  <div class="tip-lang" role="group" aria-label="Language / 語言">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+  </div>
+</div>
+```
+
+::: {#tip-method-en lang="en"}
+
+## What this site is {#what-this-site-is}
 
 A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers' Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs.
 
-## Where the data comes from
+## Where the data comes from {#where-the-data-comes-from}
 
 | Dataset | Source |
 |---|---|
@@ -14,7 +34,7 @@ A working prototype of an information dashboard for Taiwanese companies planning
 | Taiwanese investments | Government press releases, economic development organizations and news reports, linked per row |
 | News | Public news and official pages, linked per item |
 
-## How records are verified
+## How records are verified {#how-records-are-verified}
 
 Every record is checked by a member of the research team.
 
@@ -27,7 +47,18 @@ AI tools were used to search for candidate sources and to draft text. They were 
 
 Contact details change over time. Each record keeps the date it was last checked, and records should be checked again on a regular schedule.
 
-## How to read the directory
+## How new data is added {#how-new-data-is-added}
+
+New news items and investments follow an "AI proposes, a person verifies" workflow.
+
+1. **Propose.** An AI search looks for new reports, opens each page, and puts candidate rows in a review queue. The queue is not shown on this site, and the AI cannot add anything to the dashboard.
+2. **Check.** A team member signs in, opens each source, and compares the row with the page (date, place, amount).
+3. **Approve or reject.** The team member approves the row, or rejects it with a reason. The reviewer's name and the decision are recorded.
+4. **Publish.** Approved rows move into the dashboard data. An automatic check confirms the data files are valid before the site is rebuilt.
+
+This workflow was tested with one round in December 2026. For now a team member starts each AI search by hand. Running it automatically on a schedule is planned and not yet turned on.
+
+## How to read the directory {#how-to-read-the-directory}
 
 - **Verified** means the address, a general phone number or email, and the website were confirmed on the organization's own pages, with the page and date recorded.
 - **Pending verification** means the page could not confirm the record yet. Its map position may be approximate.
@@ -35,11 +66,11 @@ Contact details change over time. Each record keeps the date it was last checked
 - **L1 to L5** is MIRDC's engagement scale: L1 initial survey, L2 contact obtained, L3 interview done, L4 referral mechanism set up, L5 plant setup facilitated. All organizations are at L1 for now, because no interviews have taken place yet.
 - A listing reflects the survey's scope. It is not a confirmed partnership or an endorsement.
 
-## Public data and member data
+## Public data and member data {#public-data-and-member-data}
 
 This site and its repository hold general data only: organization names, service areas, office locations and switchboard-level contact details. No personal names, phone numbers or email addresses are recorded. Named contacts, interview notes and referral status are member data. They are stored separately and are not published here.
 
-## Nine service areas
+## Nine service areas {#nine-service-areas}
 
 The dashboard shows the current number of organizations next to each area.
 
@@ -52,3 +83,127 @@ The dashboard shows the current number of organizations next to each area.
 7. Logistics, customs and finance
 8. Local economic development organizations
 9. Taiwan offices and Taiwanese business groups
+
+:::
+
+::: {#tip-method-zh lang="zh-Hant" hidden="hidden"}
+
+## 本網站簡介 {#what-this-site-is-zh}
+
+本網站為資訊儀表板的可運作原型，旨在協助規劃赴美國產業園區設廠或設立據點的台灣企業，初期以德州為主。本計畫由台灣區電機電子工業同業公會（TEEMA，簡稱電電公會）主導，金屬工業研究發展中心（MIRDC，簡稱金屬中心）執行，並由經濟部產業園區管理局提供部分經費補助。
+
+## 資料來源 {#where-the-data-comes-from-zh}
+
+| 資料集 | 來源 |
+|---|---|
+| 服務機構 | 金屬中心初版調查名單及透過搜尋找到的機構，再查閱各機構的官方網站 |
+| 台商投資 | 政府新聞稿、經濟發展組織及新聞報導，每筆資料均附來源連結 |
+| 新聞 | 公開新聞報導及官方網頁，每則均附來源連結 |
+
+## 資料查證方式 {#how-records-are-verified-zh}
+
+每筆資料均由研究團隊成員進行查核。
+
+1. 團隊成員開啟機構的官方網站、原始新聞稿或新聞報導。
+2. 依據該網頁記錄地址、一般聯絡電話、一般聯絡電子郵件、來源連結及查核日期。
+3. 若網頁無法開啟或未提供某項資訊，該欄位保留空白，不憑記憶或其他網站補填。
+4. 網頁能佐證的資料標示為 **已查證**；否則維持 **待查證**。
+
+AI 工具用於搜尋候選資料來源及草擬文字，不用於資料查證。
+
+聯絡資訊可能隨時間變動。每筆資料均保留最近一次查核日期，並應定期重新查核。
+
+## 新資料如何加入 {#how-new-data-is-added-zh}
+
+新的新聞與投資資料採用「AI 提案、人工查證」的流程。
+
+1. **提案。** AI 搜尋新的報導、開啟每個頁面，將候選資料放入待審核清單。待審核清單不會顯示在本網站，AI 也無法直接將資料加入儀表板。
+2. **核對。** 團隊成員登入後開啟每個來源，對照日期、地點、金額是否與頁面一致。
+3. **核准或退回。** 團隊成員核准該筆資料，或註明原因退回。審核者姓名與決定均留下紀錄。
+4. **發布。** 核准的資料移入儀表板資料，並在網站重新產生前由自動檢查確認資料檔格式正確。
+
+此流程已於 2026 年 12 月實際測試一輪。目前每次 AI 搜尋由團隊成員手動啟動；依排程自動執行為規劃中的功能，尚未啟用。
+
+## 如何使用服務機構名錄 {#how-to-read-the-directory-zh}
+
+- **已查證**：已透過機構官方網頁確認地址、一般聯絡電話或電子郵件，以及網站，並記錄來源網頁及查核日期。
+- **待查證**：目前尚無法透過網頁確認該筆資料，其地圖位置可能僅為概略位置。
+- **中文服務**：僅在機構網站明確提供相關資訊時標示為「yes」（是），否則標示為「Need inquiry」（需洽詢）。
+- **L1 至 L5** 為金屬中心的合作進度分級：L1 初步盤查、L2 取得聯絡窗口、L3 完成訪談、L4 建立轉介機制、L5 促成設廠。目前所有機構均為 L1，因尚未進行訪談。
+- 列入名錄僅代表屬於本次調查範圍，不代表已確認合作或獲得推薦背書。
+
+## 公開資料與會員資料 {#public-data-and-member-data-zh}
+
+本網站及其儲存庫僅保存一般資料，包括機構名稱、服務領域、辦公地點及機構層級的聯絡資訊。不記錄個人姓名、個人電話或個人電子郵件地址。具名聯絡窗口、訪談紀錄及轉介狀態屬於會員資料，另行保存，不在此公開。
+
+## 九大服務領域 {#nine-service-areas-zh}
+
+儀表板在各服務領域旁顯示目前收錄的機構數量。
+
+1. 政府招商與投資
+2. 法律、會計與稅務
+3. 工業地產與園區開發
+4. 工程設計與建廠施工
+5. 基礎設施與環境合規
+6. 人才與製造技術
+7. 物流、通關及金融服務
+8. 地方經濟發展組織
+9. 台灣駐外單位與台商組織
+
+:::
+
+```{=html}
+<script>
+(function () {
+  "use strict";
+  function initMethodLanguage() {
+    var control = document.getElementById("tip-method-switch");
+    var en = document.getElementById("tip-method-en");
+    var zh = document.getElementById("tip-method-zh");
+    if (!control || !en || !zh) return;
+    var labels = {
+      en: { title: "Method and data", brand: "Taiwan Science and Technology Park in US: Houston setup resources", dashboard: "Dashboard", method: "Method and data", team: "Team" },
+      zh: { title: "方法與資料", brand: "美國產業園區設廠服務資源儀表板（休士頓）", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
+    };
+    function setLanguage(value) {
+      var lang = value === "zh" ? "zh" : "en";
+      var text = labels[lang];
+      en.hidden = lang !== "en";
+      zh.hidden = lang !== "zh";
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      control.querySelectorAll("button[data-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+      var heading = document.querySelector("#title-block-header h1.title");
+      if (heading) heading.textContent = text.title;
+      var brand = document.querySelector(".navbar-brand .navbar-title");
+      if (brand) brand.textContent = text.brand;
+      document.querySelectorAll(".navbar .nav-link").forEach(function (link) {
+        var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
+        var name = path.split("/").pop();
+        var key = name === "index.html" || name === "index.qmd" ? "dashboard" :
+                  name === "about.html" || name === "about.qmd" ? "method" :
+                  name === "team.html" || name === "team.qmd" ? "team" : null;
+        var label = link.querySelector(".menu-text");
+        if (key && label) label.textContent = text[key];
+      });
+      document.title = text.title + " | " + text.brand;
+      try { localStorage.setItem("tstp-lang", lang); } catch (e) { /* storage unavailable */ }
+    }
+    control.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (b) setLanguage(b.getAttribute("data-lang"));
+    });
+    var lang = "en";
+    try { lang = localStorage.getItem("tstp-lang") || "en"; } catch (e) { /* storage unavailable */ }
+    setLanguage(lang);
+    control.hidden = false;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMethodLanguage);
+  } else {
+    initMethodLanguage();
+  }
+})();
+</script>
+```
