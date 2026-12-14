@@ -73,7 +73,8 @@
     legendApprox: { en: "Positions are approximate until verified.", zh: "標示「待查證」的機構位置僅為概略。" },
     directory: { en: "Service directory", zh: "服務機構名錄" },
     catsLabel: { en: "Service area", zh: "服務領域" },
-    selectAll: { en: "Select all", zh: "全選" }, deselectAll: { en: "Deselect all", zh: "全部取消" },
+    mapLayers: { en: "Map layers", zh: "地圖圖層" },
+    selectAll: { en: "Select all", zh: "全選" }, deselectAll: { en: "Clear", zh: "清除" },
     thOrg: { en: "Organization", zh: "機構" }, thCat: { en: "Service area", zh: "服務領域" }, thCity: { en: "City", zh: "城市" },
     thContact: { en: "Contact", zh: "聯絡方式" }, thStatus: { en: "Status", zh: "查證狀態" },
     shown: { en: "shown", zh: "筆" },
@@ -165,41 +166,48 @@
 
   /* ---------- category chips ---------- */
   function renderCats() {
-    $("tp-cats").innerHTML = '<span class="tp-catlabel">' + esc(t("catsLabel")) + "</span>" + CATS.map(function (c) {
-      var n = D.companies.filter(function (x) { return x.category === c.id; }).length;
-      return '<label class="tp-catrow" title="' + esc(c["s" + lang]) + '"><input type="checkbox" data-cat="' + c.id + '"' + (state.cats[c.id] ? " checked" : "") + "> " + esc(c[lang]) + " <span>" + n + "</span></label>";
-    }).join("") +
-      '<button type="button" class="tp-linkbtn" data-catall="1">' + esc(t("selectAll")) + "</button>" +
-      '<button type="button" class="tp-linkbtn" data-catall="0">' + esc(t("deselectAll")) + "</button>";
+    $("tp-cats").innerHTML =
+      '<span class="tp-catactions"><button type="button" class="tp-linkbtn" data-catall="1">' + esc(t("selectAll")) + "</button>" +
+      '<button type="button" class="tp-linkbtn" data-catall="0">' + esc(t("deselectAll")) + "</button></span>" +
+      CATS.map(function (c) {
+        var n = D.companies.filter(function (x) { return x.category === c.id; }).length;
+        return '<label class="tp-catrow" title="' + esc(c["s" + lang]) + '"><input type="checkbox" autocomplete="off" data-cat="' + c.id + '"' + (state.cats[c.id] ? " checked" : "") + "> <span>" + esc(c[lang]) + "</span> <b>" + n + "</b></label>";
+      }).join("");
   }
 
   /* ---------- directory ---------- */
   function orgHtml(c) {
     var cat = catOf(c);
     var web = safeUrl(c.website);
-    var contact = [];
-    if (c.phone) { contact.push(esc(c.phone)); }
-    if (c.email) { contact.push(esc(c.email)); }
-    if (!contact.length) { contact.push('<span class="tp-muted">' + esc(t("contactPending")) + "</span>"); }
     var ok = c.verified === "yes";
-    return '<tr class="tp-org' + (state.sel === c.id ? " sel" : "") + '" data-id="' + esc(c.id) + '" tabindex="0">' +
-      "<td><b>" + esc(c.name) + "</b>" + (c.address ? '<br><span class="tp-muted tp-small">' + esc(c.address) + "</span>" : "") + "</td>" +
-      "<td>" + esc(cat[lang]) + "</td>" +
-      "<td>" + esc([c.city, c.state].filter(Boolean).join(", ")) + "</td>" +
-      "<td>" + contact.join("<br>") + "</td>" +
-      "<td>" + (web ? '<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a>" : "") + "</td>" +
-      '<td class="' + (ok ? "tp-st-ok" : "tp-st-pend") + '">' + esc(ok ? t("verified") : t("pending")) + "</td></tr>";
+    var sel = state.sel === c.id;
+    var sep = lang === "zh" ? "：" : ": ";
+    var detail = "";
+    if (sel) {
+      var d = [];
+      if (c.address) { d.push("<div>" + esc(t("address")) + sep + esc(c.address) + "</div>"); }
+      if (c.phone) { d.push("<div>" + esc(t("phone")) + sep + esc(c.phone) + "</div>"); }
+      if (c.email) { d.push("<div>" + esc(t("email")) + sep + esc(c.email) + "</div>"); }
+      if (!c.address && !c.phone && !c.email) { d.push('<div class="tp-muted">' + esc(t("contactPending")) + "</div>"); }
+      if (web) { d.push('<div><a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a></div>"); }
+      detail = '<div class="d">' + d.join("") + "</div>";
+    }
+    return '<div class="tp-org' + (sel ? " sel" : "") + '" data-id="' + esc(c.id) + '" tabindex="0" aria-expanded="' + String(sel) + '">' +
+      '<div class="h"><b>' + esc(c.name) + '</b><span class="' + (ok ? "tp-st-ok" : "tp-st-pend") + '">' + esc(ok ? t("verified") : t("pending")) + "</span></div>" +
+      '<div class="m">' + esc(cat[lang]) + " · " + esc([c.city, c.state].filter(Boolean).join(", ")) + "</div>" + detail + "</div>";
   }
   function renderList() {
     var rows = filtered();
     $("tp-count").textContent = rows.length + " / " + D.companies.length + " " + t("shown");
-    $("tp-list").innerHTML = rows.length
-      ? '<table class="tp-table tp-dir"><thead><tr><th>' + [t("thOrg"), t("thCat"), t("thCity"), t("thContact"), t("website"), t("thStatus")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" + rows.map(orgHtml).join("") + "</tbody></table>"
-      : '<div class="tp-empty">' + esc(t("none")) + "</div>";
+    $("tp-list").innerHTML = rows.length ? rows.map(orgHtml).join("") : '<div class="tp-empty">' + esc(t("none")) + "</div>";
+  }
+  function showSelected() {
+    var el = document.querySelector("#tstp .tp-org.sel");
+    if (el && el.scrollIntoView) { el.scrollIntoView({ block: "nearest" }); }
   }
 
   /* ---------- map ---------- */
-  var map, layerProv, layerInv, markers = {};
+  var map, layerProv, layerInv, markers = {}, invMarkers = {};
   function icon(kind, sel) {
     return L.divIcon({ className: "", html: '<div class="tp-mk tp-mk-' + kind + (sel ? " sel" : "") + '"></div>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] });
   }
@@ -210,7 +218,7 @@
     layerInv = L.layerGroup().addTo(map);
   }
   function renderMap(fit) {
-    layerProv.clearLayers(); layerInv.clearLayers(); markers = {};
+    layerProv.clearLayers(); layerInv.clearLayers(); markers = {}; invMarkers = {};
     var pts = [];
     if (state.prov) {
       filtered().forEach(function (c) {
@@ -220,7 +228,7 @@
         m.bindPopup("<b>" + esc(c.name) + "</b><br>" + esc(cat[lang]) + "<br>" + esc([c.area, c.city, c.state].filter(Boolean).join(", ")) +
           "<br><span style='color:#55627A'>" + esc(c.verified === "yes" ? t("verified") : t("approx") + " · " + t("pending")) + "</span>" +
           (web ? '<br><a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a>" : ""));
-        m.on("click", function () { state.sel = c.id; renderList(); });
+        m.on("click", function () { state.sel = c.id; renderList(); showSelected(); });
         m.addTo(layerProv); markers[c.id] = m; pts.push([c.lat, c.lon]);
       });
     }
@@ -232,7 +240,7 @@
         m.bindPopup("<b>" + esc(i.company) + (i.company_zh ? " " + esc(i.company_zh) : "") + "</b><br>" + esc([i.city, i.state].filter(Boolean).join(", ")) + " · " + esc(i.sector) +
           "<br>" + esc(money(i.amount_usd_m)) + "<br>" + esc(L2(i, "summary")) +
           (src ? '<br><a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(t("source")) + ": " + esc(i.source_name) + " ↗</a>" : ""));
-        m.addTo(layerInv); pts.push([i.lat, i.lon]);
+        m.addTo(layerInv); invMarkers[i.id] = m; pts.push([i.lat, i.lon]);
       });
     }
     if (fit && pts.length) { map.fitBounds(pts, { padding: [30, 30], maxZoom: 11 }); }
@@ -246,6 +254,7 @@
   /* ---------- charts ---------- */
   var FONT = { family: 'Inter, "Segoe UI", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif', color: "#16233A", size: 13 };
   function renderCharts() {
+    if (!$("tp-chart-cats")) { return; }
     var order = CATS.slice().reverse();
     function count(cat, tier) { return D.companies.filter(function (c) { return c.category === cat && c.tier === tier; }).length; }
     var y = order.map(function (c) { return c[lang]; });
@@ -303,7 +312,7 @@
     $("tp-inv").innerHTML = '<table class="tp-table"><thead><tr><th>' + esc(t("thCompany")) + "</th><th>" + esc(t("thWhere")) + "</th><th>" + esc(t("thAmount")) + "</th><th>" + esc(t("thWhat")) + "</th></tr></thead><tbody>" +
       D.investments.map(function (i) {
         var src = safeUrl(i.source_url);
-        return "<tr><td><b>" + esc(i.company) + "</b>" + (i.company_zh ? "<br><span class='tp-muted'>" + esc(i.company_zh) + "</span>" : "") + "</td><td>" +
+        return '<tr class="tp-invrow" data-inv="' + esc(i.id) + '"><td><b>' + esc(i.company) + "</b>" + (i.company_zh ? "<br><span class='tp-muted'>" + esc(i.company_zh) + "</span>" : "") + "</td><td>" +
           esc(i.city ? i.city + ", " + i.state : t("tbv")) + '</td><td class="num">' + esc(money(i.amount_usd_m)) + "</td><td>" + esc(L2(i, "summary")) +
           (src ? ' <a href="' + esc(src) + '" target="_blank" rel="noopener">' + esc(i.source_name) + " ↗</a>" : "") + "</td></tr>";
       }).join("") + "</tbody></table>";
@@ -377,7 +386,15 @@ document.querySelectorAll("#tstp .tp-tabs button")
     $("tp-export").addEventListener("click", exportCsv);
     $("tp-list").addEventListener("click", function (e) {
       if (e.target.closest("a")) { return; }
-      var o = e.target.closest(".tp-org"); if (o) { focusOrg(o.getAttribute("data-id")); }
+      var o = e.target.closest(".tp-org"); if (!o) { return; }
+      var id = o.getAttribute("data-id");
+      if (state.sel === id) { state.sel = null; renderList(); renderMap(false); } else { focusOrg(id); }
+    });
+    $("tp-inv").addEventListener("click", function (e) {
+      if (e.target.closest("a")) { return; }
+      var r = e.target.closest("[data-inv]"); if (!r) { return; }
+      var m = invMarkers[r.getAttribute("data-inv")];
+      if (m) { map.setView(m.getLatLng(), Math.max(map.getZoom(), 9)); m.openPopup(); }
     });
     $("tp-list").addEventListener("keydown", function (e) {
       if (e.key !== "Enter") { return; }

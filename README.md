@@ -2,6 +2,8 @@
 
 Bilingual (English / 繁體中文) dashboard for Taiwanese companies planning a plant or branch in Texas. It is a Quarto website published with GitHub Pages; the data lives in CSV files that scheduled Claude sessions keep up to date.
 
+> **Status (December 2026).** The scheduled, automatic collection described below and in `agent/` is a plan. It has **not** been implemented or run yet. The data currently in this repository was collected and verified by hand by the project team: a team member opened each organization's own website (or the original press release or news report) and recorded what the page showed. See "Method and data" on the site.
+
 ## What is in here
 
 ```
