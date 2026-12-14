@@ -72,6 +72,10 @@
     legendProvider: { en: "Service provider", zh: "服務機構" }, legendInvestment: { en: "Taiwanese investment", zh: "台商投資" },
     legendApprox: { en: "Positions are approximate until verified.", zh: "標示「待查證」的機構位置僅為概略。" },
     directory: { en: "Service directory", zh: "服務機構名錄" },
+    catsLabel: { en: "Service area", zh: "服務領域" },
+    selectAll: { en: "Select all", zh: "全選" }, deselectAll: { en: "Deselect all", zh: "全部取消" },
+    thOrg: { en: "Organization", zh: "機構" }, thCat: { en: "Service area", zh: "服務領域" }, thCity: { en: "City", zh: "城市" },
+    thContact: { en: "Contact", zh: "聯絡方式" }, thStatus: { en: "Status", zh: "查證狀態" },
     shown: { en: "shown", zh: "筆" },
     core: { en: "Core", zh: "核心" }, other: { en: "Other potential", zh: "其他潛在" },
     verified: { en: "Verified", zh: "已查證" }, pending: { en: "Pending verification", zh: "待查證" },
@@ -102,6 +106,7 @@
   var lang = "en";
   try { lang = localStorage.getItem("tstp-lang") || "en"; } catch (e) { /* storage unavailable */ }
   var state = { cats: {}, tier: "all", q: "", prov: true, inv: true, topic: "all", sel: null };
+  CATS.forEach(function (c) { state.cats[c.id] = true; });
 
   function t(k) { var v = T[k]; return v ? (v[lang] || v.en) : k; }
   function L2(o, base) { return lang === "zh" ? (o[base + "_zh"] || o[base + "_en"] || o[base] || "") : (o[base + "_en"] || o[base] || ""); }
@@ -118,7 +123,7 @@
   function filtered() {
     var cats = activeCats(), q = state.q.trim().toLowerCase();
     return D.companies.filter(function (c) {
-      if (cats.length && cats.indexOf(c.category) < 0) { return false; }
+      if (CAT[c.category] && cats.indexOf(c.category) < 0) { return false; }
       if (state.tier !== "all" && c.tier !== state.tier) { return false; }
       if (q) {
         var cat = catOf(c);
@@ -160,36 +165,37 @@
 
   /* ---------- category chips ---------- */
   function renderCats() {
-    $("tp-cats").innerHTML = CATS.map(function (c) {
+    $("tp-cats").innerHTML = '<span class="tp-catlabel">' + esc(t("catsLabel")) + "</span>" + CATS.map(function (c) {
       var n = D.companies.filter(function (x) { return x.category === c.id; }).length;
-      return '<button type="button" class="tp-chip" data-cat="' + c.id + '" aria-pressed="' + String(!!state.cats[c.id]) + '" title="' + esc(c["s" + lang]) + '">' + esc(c[lang]) + "<b>" + n + "</b></button>";
-    }).join("");
+      return '<label class="tp-catrow" title="' + esc(c["s" + lang]) + '"><input type="checkbox" data-cat="' + c.id + '"' + (state.cats[c.id] ? " checked" : "") + "> " + esc(c[lang]) + " <span>" + n + "</span></label>";
+    }).join("") +
+      '<button type="button" class="tp-linkbtn" data-catall="1">' + esc(t("selectAll")) + "</button>" +
+      '<button type="button" class="tp-linkbtn" data-catall="0">' + esc(t("deselectAll")) + "</button>";
   }
 
   /* ---------- directory ---------- */
   function orgHtml(c) {
     var cat = catOf(c);
-    var contact = [];
     var web = safeUrl(c.website);
-    var sep = lang === "zh" ? "：" : ": ";
-    if (c.phone) { contact.push("<span>" + esc(t("phone")) + sep + esc(c.phone) + "</span>"); }
-    if (c.email) { contact.push("<span>" + esc(t("email")) + sep + esc(c.email) + "</span>"); }
-    if (c.address) { contact.push("<span>" + esc(t("address")) + sep + esc(c.address) + "</span>"); }
-    if (web) { contact.push('<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a>"); }
-    if (!c.phone && !c.email && !c.address) { contact.push('<span class="tp-muted">' + esc(t("contactPending")) + "</span>"); }
-    contact.push('<span class="tp-muted">' + esc(t("namedContact")) + "</span>");
-    return '<div class="tp-org' + (state.sel === c.id ? " sel" : "") + '" data-id="' + esc(c.id) + '" tabindex="0">' +
-      '<div class="n">' + esc(c.name) +
-        '<span class="tp-badge">' + esc(c.tier === "core" ? t("core") : t("other")) + "</span>" +
-        '<span class="tp-badge">' + esc(c.level) + "</span>" +
-        '<span class="tp-badge ' + (c.verified === "yes" ? "ok" : "pend") + '">' + esc(c.verified === "yes" ? t("verified") : t("pending")) + "</span></div>" +
-      '<div class="m">' + esc(cat[lang]) + " · " + esc([c.area, c.city, c.state].filter(Boolean).join(", ")) + "</div>" +
-      '<div class="c">' + contact.join("") + "</div></div>";
+    var contact = [];
+    if (c.phone) { contact.push(esc(c.phone)); }
+    if (c.email) { contact.push(esc(c.email)); }
+    if (!contact.length) { contact.push('<span class="tp-muted">' + esc(t("contactPending")) + "</span>"); }
+    var ok = c.verified === "yes";
+    return '<tr class="tp-org' + (state.sel === c.id ? " sel" : "") + '" data-id="' + esc(c.id) + '" tabindex="0">' +
+      "<td><b>" + esc(c.name) + "</b>" + (c.address ? '<br><span class="tp-muted tp-small">' + esc(c.address) + "</span>" : "") + "</td>" +
+      "<td>" + esc(cat[lang]) + "</td>" +
+      "<td>" + esc([c.city, c.state].filter(Boolean).join(", ")) + "</td>" +
+      "<td>" + contact.join("<br>") + "</td>" +
+      "<td>" + (web ? '<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(t("website")) + " ↗</a>" : "") + "</td>" +
+      '<td class="' + (ok ? "tp-st-ok" : "tp-st-pend") + '">' + esc(ok ? t("verified") : t("pending")) + "</td></tr>";
   }
   function renderList() {
     var rows = filtered();
     $("tp-count").textContent = rows.length + " / " + D.companies.length + " " + t("shown");
-    $("tp-list").innerHTML = rows.length ? rows.map(orgHtml).join("") : '<div class="tp-empty">' + esc(t("none")) + "</div>";
+    $("tp-list").innerHTML = rows.length
+      ? '<table class="tp-table tp-dir"><thead><tr><th>' + [t("thOrg"), t("thCat"), t("thCity"), t("thContact"), t("website"), t("thStatus")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" + rows.map(orgHtml).join("") + "</tbody></table>"
+      : '<div class="tp-empty">' + esc(t("none")) + "</div>";
   }
 
   /* ---------- map ---------- */
@@ -248,7 +254,7 @@
     var bar = { type: "bar", orientation: "h", y: y, marker: { line: { color: "#FFFFFF", width: 2 } }, hovertemplate: "%{y}<br>%{fullData.name}: %{x}<extra></extra>" };
     Plotly.react("tp-chart-cats", [
       Object.assign({}, bar, { name: t("core"), x: core, marker: { color: "#1F5FA8", line: { color: "#FFFFFF", width: 2 } } }),
-      Object.assign({}, bar, { name: t("other"), x: other, marker: { color: "#E8862A", line: { color: "#FFFFFF", width: 2 } },
+      Object.assign({}, bar, { name: t("other"), x: other, marker: { color: "#A9C4E6", line: { color: "#FFFFFF", width: 2 } },
         text: order.map(function (c, i) { return String(core[i] + other[i]); }), textposition: "outside", textfont: { color: "#16233A", size: 13 }, cliponaxis: false })
     ], {
       barmode: "stack", font: FONT, margin: { l: 10, r: 30, t: 30, b: 30 }, bargap: 0.38,
@@ -272,10 +278,10 @@
     }, { displayModeBar: false, responsive: true });
     $("tp-news-undated").textContent = undated ? undated + " " + t("undated") : "";
 
-    $("tp-pipeline").innerHTML = '<div class="tp-pipe">' + LEVELS.map(function (l) {
+    $("tp-pipeline").innerHTML = '<p class="tp-pipe-line">' + LEVELS.map(function (l) {
       var n = D.companies.filter(function (c) { return c.level === l.id; }).length;
-      return '<div class="' + (l.dark ? "dark" : "") + '" style="background:' + l.bg + '" title="' + esc(l.id + " " + l[lang] + ": " + n) + '"><b>' + n + "</b><span>" + esc(l.id + " " + l[lang]) + "</span></div>";
-    }).join("") + "</div>";
+      return "<span>" + esc(l.id + " " + l[lang]) + " <b>" + n + "</b></span>";
+    }).join("") + "</p>";
   }
 
   /* ---------- news and investments ---------- */
@@ -290,7 +296,7 @@
     $("tp-news").innerHTML = rows.map(function (n) {
       var url = safeUrl(n.url);
       return '<div class="tp-news"><div class="t">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(L2(n, "title")) + " ↗</a>" : esc(L2(n, "title"))) + "</div>" +
-        '<div class="m">' + esc(n.date || t("undatedTag")) + " · " + esc(n.source) + '<span class="tp-badge">' + esc(TOPICS[n.topic][lang]) + "</span></div></div>";
+        '<div class="m">' + esc(n.date || t("undatedTag")) + " · " + esc(n.source) + " · " + esc(TOPICS[n.topic][lang]) + "</div></div>";
     }).join("");
   }
   function renderInv() {
@@ -335,6 +341,8 @@
       renderAll(false);
     });
     $("tp-cats").addEventListener("click", function (e) {
+      var all = e.target.closest("[data-catall]");
+      if (all) { var on = all.getAttribute("data-catall") === "1"; CATS.forEach(function (c) { state.cats[c.id] = on; }); refilter(); return; }
       var b = e.target.closest("[data-cat]"); if (!b) { return; }
       var id = b.getAttribute("data-cat"); state.cats[id] = !state.cats[id]; refilter();
     });
