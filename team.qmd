@@ -4,8 +4,24 @@ page-layout: full
 toc: false
 ---
 
-::: {.team-container}
+```{=html}
+<style>
+#tip-team-switch { display: flex; justify-content: flex-end; margin: 0 0 1rem; }
+#tip-team-switch .tip-lang { display: inline-flex; border: 1px solid #D8DFEA; border-radius: 4px; overflow: hidden; background: white; }
+#tip-team-switch button { border: 0; background: transparent; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; color: #55627A; cursor: pointer; }
+#tip-team-switch button[aria-pressed="true"] { background: #0C2340; color: white; }
+#tip-team-switch button:focus-visible { outline: 2px solid #1F5FA8; outline-offset: -3px; }
+#tip-team-switch[hidden], #tip-team-en[hidden], #tip-team-zh[hidden] { display: none !important; }
+</style>
+<div id="tip-team-switch" class="team-container" hidden>
+  <div class="tip-lang" role="group" aria-label="Language / 語言">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+  </div>
+</div>
+```
 
+::: {#tip-team-en .team-container lang="en"}
 :::: {.team-profile .team-lead}
 
 ::: {.team-identity}
@@ -52,6 +68,8 @@ Chakrayuddh Kimsovanna is a graduate student currently completing his M.S. in So
 
 Throughout his graduate studies and under the mentorship of Dr. Ho, he has gained a better understanding of how data can be collected and used in research. He has also applied these skills to develop websites showcasing his research projects and is eager to put what he has learned into practice in the real world.
 
+On this project, he oversees project coordination, data integration and quality assurance. He developed the structured verification forms used by the research team, established a standardized data structure, and consolidated the collected data into a unified dataset. He also contributes to the development, documentation and deployment of the website.
+
 :::
 
 ::::
@@ -72,7 +90,7 @@ Throughout his graduate studies and under the mentorship of Dr. Ho, he has gaine
 
 Huang, Shao-Kang is a dual master's student in Social Data Analytics at the University of Texas at Dallas and Data Science at National Chung Hsing University, Taiwan. His research covers medical image analysis and weather prediction.
 
-On this project he leads data collection for Taiwan agencies and government investment promotion, and reviews the Chinese-language content.
+On this project, he plays a central role in the technical development of the website, particularly its interactive interface, visualization components and bilingual functionality. He also leads data collection for Taiwanese agencies and government investment promotion, reviews the Traditional Chinese content, and explores approaches to automating future data collection and verification.
 
 :::
 
@@ -96,6 +114,8 @@ A data-driven process engineering and business transformation professional with 
 
 Experienced in translating complex business data into actionable insights, identifying operational inefficiencies, and supporting data-informed decision-making. Combines analytical thinking and business knowledge to drive process improvement, automation opportunities, and measurable organizational outcomes.
 
+On this project, she contributes to the collection, verification and organization of data on local service providers, particularly in engineering design and construction, talent development and manufacturing technology. She applies her background in data analysis and process improvement to support the development of a reliable service directory.
+
 :::
 
 ::::
@@ -103,3 +123,172 @@ Experienced in translating complex business data into actionable insights, ident
 :::::
 
 :::
+
+::: {#tip-team-zh .team-container lang="zh-Hant" hidden="hidden"}
+:::: {.team-profile .team-lead}
+
+::: {.team-identity}
+
+![](assets/team/karl-ho.png){.team-portrait}
+
+### Karl Ho, Ph.D. {#karl-ho-zh}
+
+**指導教授**
+
+:::
+
+::: {.team-bio}
+
+Karl Ho 博士為德州大學達拉斯分校經濟、政治與政策科學學院的教學教授，並擔任 AI 教學研究員（AI Pedagogy Fellow）。他亦擔任 [UTD 台灣研究計畫（UTD Taiwan Studies Initiative）](https://epps.utdallas.edu/taiwan/) 主任，該計畫支持 [Taiwan Research Academy](https://epps.utdallas.edu/taiwan/taiwan-research-academy/) 及 [Data Analytics Colloquium](https://www.dacolloquium.com/) 等研究與交流活動。
+
+他是 [UTD 社會資料分析與研究（SDAR）學程](https://epps.utdallas.edu/about/programs/cyber-big-data-analytics/master-of-science-in-social-data-analytics-and-research/) 的共同創辦人。其教學與研究領域包括資料科學與人工智慧、台灣與香港的民意及選舉研究，以及東亞政治經濟。
+
+他曾獲美國政治學會台灣研究小組頒發最佳論文獎，並共同主編 *Taiwan: Environmental, Political and Social Issues* 一書。他也曾為多部學術著作撰寫專章，包括 *The Taiwan Voter*、*Taiwan's Political Re-Alignment and Diplomatic Challenges* 及 *The Maturation of a Mini-Dragon: Seventy Years of the Republic of China on Taiwan*。
+
+其經同儕審查的學術論文刊載於 *Asian Affairs*、*Asian Politics & Policy*、*Asian Survey*、*Electoral Studies*、*Human Rights Quarterly*、*Journal of African and Asian Studies*、*Journal of Electoral Studies*、*Journal of Information Technology and Politics* 及 *Social Science Quarterly* 等期刊。
+
+:::
+
+::::
+
+::::: {.team-grid}
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/chakrayuddh-kimsovanna.jpg){.team-portrait}
+
+### Kimsovanna, Chakrayuddh {#chakrayuddh-kimsovanna-zh}
+
+**專案經理**
+
+:::
+
+::: {.team-bio}
+
+Chakrayuddh Kimsovanna 目前就讀於德州大學達拉斯分校社會資料分析與研究碩士班，即將完成學業，並於同校取得經濟學理學士學位。其研究興趣主要為政治經濟學、發展經濟學及公共政策。
+
+在研究所就讀期間，他在 Karl Ho 博士的指導下，深化了對資料蒐集及其研究應用的理解。他也運用這些技能開發網站，呈現自己的研究專案，並期望將所學應用於實務。
+
+在本專案中，他負責專案協調、資料整合及品質管理。他開發研究團隊使用的結構化查證表單，建立標準化資料結構，並將蒐集所得的資料整合為統一的資料集。他也參與網站開發、文件撰寫及部署。
+
+:::
+
+::::
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/huang-shao-kang.jpg){.team-portrait}
+
+### Huang, Shao-Kang {#huang-shao-kang-zh}
+
+**研究團隊成員**
+
+:::
+
+::: {.team-bio}
+
+Huang, Shao-Kang 為雙聯碩士生，分別就讀德州大學達拉斯分校社會資料分析及台灣國立中興大學資料科學相關碩士學程。其研究領域包括醫學影像分析及氣象預測。
+
+在本專案中，他在網站技術開發方面扮演核心角色，尤其是互動式介面、資料視覺化元件及雙語功能的開發。他也主導台灣相關機構及政府招商與投資領域的資料蒐集，審閱繁體中文內容，並探索未來資料蒐集與查證流程自動化的方式。
+
+:::
+
+::::
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/susan-mohammad.jpg){.team-portrait}
+
+### Susan Mohammad {#susan-mohammad-zh}
+
+**研究團隊成員**
+
+:::
+
+::: {.team-bio}
+
+Susan Mohammad 是一位以資料為基礎、專注於流程工程與企業轉型的專業人士，近期取得德州大學達拉斯分校（UTD）經濟學碩士學位。她具備 AWS AI Practitioner 及精實六標準差黑帶（Lean Six Sigma Black Belt）認證，專長涵蓋資料分析、流程最佳化及根本原因分析。
+
+她擅長將複雜的商業資料轉化為可供實務運用的洞見，辨識營運效率問題，並協助組織以資料為依據進行決策。她結合分析思維與商業知識，推動流程改善、發掘自動化機會，並協助組織達成可衡量的成果。
+
+在本專案中，她參與在地服務機構資料的蒐集、查證與整理，尤其著重工程設計與建廠施工，以及人才培育與製造技術等領域。她運用資料分析及流程改善的專業背景，協助建立可靠的服務機構名錄。
+
+:::
+
+::::
+
+:::::
+
+:::
+
+```{=html}
+<script>
+(function () {
+  "use strict";
+  function initTeamLanguage() {
+    var control = document.getElementById("tip-team-switch");
+    var en = document.getElementById("tip-team-en");
+    var zh = document.getElementById("tip-team-zh");
+    if (!control || !en || !zh) return;
+    var labels = {
+      en: { title: "Team", brand: "Taiwan Industrial Park Information Portal", dashboard: "Dashboard", method: "Methods and Data", team: "Team" },
+      zh: { title: "研究團隊", brand: "美國產業園區資訊平台", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
+    };
+    function setLanguage(value) {
+      var lang = value === "zh" ? "zh" : "en";
+      var text = labels[lang];
+      en.hidden = lang !== "en";
+      zh.hidden = lang !== "zh";
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      control.querySelectorAll("button[data-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+      var heading = document.querySelector("#title-block-header h1.title");
+      if (heading) heading.textContent = text.title;
+      var brand = document.querySelector(".navbar-brand .navbar-title");
+      if (brand) brand.textContent = text.brand;
+      document.querySelectorAll(".navbar .nav-link").forEach(function (link) {
+        var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
+        var name = path.split("/").pop();
+        var key = name === "index.html" || name === "index.qmd" || name === "" || name === "." ? "dashboard" :
+                  name === "about.html" || name === "about.qmd" ? "method" :
+                  name === "team.html" || name === "team.qmd" ? "team" : null;
+        var label = link.querySelector(".menu-text");
+        if (!key && label) {
+          var current = label.textContent.trim();
+          ["dashboard", "method", "team"].some(function (k) {
+            if (current === labels.en[k] || current === labels.zh[k]) {
+              key = k;
+              return true;
+            }
+            return false;
+          });
+        }
+        if (key && label) label.textContent = text[key];
+      });
+      document.title = text.title + " | " + text.brand;
+      try { localStorage.setItem("tstp-lang", lang); } catch (e) { /* storage unavailable */ }
+    }
+    control.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (b) setLanguage(b.getAttribute("data-lang"));
+    });
+    var lang = "en";
+    try { lang = localStorage.getItem("tstp-lang") || "en"; } catch (e) { /* storage unavailable */ }
+    setLanguage(lang);
+    control.hidden = false;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTeamLanguage);
+  } else {
+    initTeamLanguage();
+  }
+})();
+</script>
+```
