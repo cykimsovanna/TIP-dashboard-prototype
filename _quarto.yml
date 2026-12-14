@@ -11,6 +11,8 @@ project:
 website:
   title: "Taiwan Industrial Park in US"
   navbar:
+    logo: assets/flags.svg
+    logo-alt: "Flags of Taiwan, the United States and Texas"
     left:
       - href: index.qmd
         text: Dashboard
@@ -20,5 +22,6 @@ website:
 format:
   html:
     theme: cosmo
+    css: assets/site.css
     toc: false
     embed-resources: true

@@ -225,3 +225,27 @@
 }
 #tstp .tp-sidelabel { font-weight: 700; font-size: 13.5px; color: var(--navy); }
 #tstp #tp-topics { margin: 2px 0 12px; }
+
+/* typography: serif title, sans body */
+#tstp { font-family: "Inter", "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", Arial, sans-serif; }
+#tstp h1 { font-family: "Source Serif 4", "Noto Serif TC", Georgia, "PMingLiU", serif; font-weight: 700; letter-spacing: 0; }
+
+/* the title lives in the top bar now; flag palette: navy, red, white */
+#tstp { --orange: #C8102E; padding-top: 16px; }
+#tstp h1 { display: none; }
+#tstp .tp-tabs button[aria-pressed="true"] { border-bottom-color: #C8102E; }
+
+/* palette from the team: deep navy, Taiwan red, white, pale blue-gray, map blue */
+#tstp { --navy: #0C2340; --tint: #F1F5F9; }
+#tstp .tp-sidebar { background: #F1F5F9; border-right: 0; padding: 14px 16px; width: 250px; }
+#tstp .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(0.92); }
+@media (max-width: 1100px) { #tstp .tp-sidebar { width: auto; } }
+
+/* summary line with bold numbers, and the verification note as one quiet info box */
+#tstp .tp-kpis { margin: 4px 0 12px; }
+#tstp .tp-summary { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 15px; color: var(--ink2); }
+#tstp .tp-summary b { color: var(--navy); font-size: 17px; }
+#tstp .tp-banner { display: flex; gap: 12px; align-items: flex-start; background: #F1F5F9; border: 0; border-radius: 6px; padding: 12px 16px; margin: 10px 0 14px; color: var(--ink2); font-size: 13.5px; }
+#tstp .tp-banner b { display: block; color: var(--navy); font-size: 14px; margin-bottom: 2px; }
+#tstp .tp-banner p { margin: 0; }
+#tstp .tp-banner-icon { flex: 0 0 20px; width: 20px; height: 20px; border: 1.5px solid var(--navy); border-radius: 50%; color: var(--navy); font-weight: 700; font-size: 12px; line-height: 17px; text-align: center; font-family: Georgia, serif; margin-top: 1px; }

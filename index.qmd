@@ -3,6 +3,7 @@ pagetitle: "Houston plant-setup resource dashboard | Taiwan Industrial  Park in 
 page-layout: custom
 include-in-header:
   text: |
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap" data-external="1">
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
     <link rel="stylesheet" href="assets/app.css">
     <script src="assets/vendor/leaflet/leaflet.js"></script>
@@ -30,15 +31,19 @@ include-after-body:
     </div>
   </header>
 
-  <div class="tp-banner" id="tp-banner" data-i18n="seedNote"></div>
-
   <section class="tp-kpis" id="tp-kpis"></section>
+
+  <div class="tp-banner" id="tp-banner">
+    <span class="tp-banner-icon" aria-hidden="true">i</span>
+    <div><b data-i18n="noteTitle"></b><p data-i18n="seedNote"></p></div>
+  </div>
 
   <div class="tp-workspace">
     <div class="tp-sidebar" id="tp-sidebar">
       <h2 data-i18n="catsLabel"></h2>
       <div class="tp-sidebody">
         <div class="tp-chips" id="tp-cats"></div>
+        <div class="tp-sidegroup" id="tp-status"></div>
         <select id="tp-tier" aria-label="Tier" autocomplete="off"></select>
         <div class="tp-sidegroup">
           <div class="tp-sidelabel" data-i18n="mapLayers"></div>

@@ -56,8 +56,10 @@
     subtitle: { en: "Local service providers, Taiwanese investments and park news for companies planning a plant or branch in Texas.",
                 zh: "彙整在地專業服務機構、台商投資動態與園區新聞，協助規劃赴德州設廠或設立據點的廠商。" },
     updated: { en: "Data built", zh: "資料更新" },
-    seedNote: { en: "Records marked \"Verified\" have been reviewed by a research team member using official websites and other relevant sources. Records marked \"Pending verification\" require further confirmation.",
-                zh: "標示「已查證」的資料，已由研究團隊成員對照官方網站及其他相關來源查核；標示「待查證」者仍需進一步確認。" },
+    noteTitle: { en: "About data verification", zh: "關於資料查證" },
+    navDash: { en: "Dashboard", zh: "儀表板" }, navMethod: { en: "Method and data", zh: "方法與資料" },
+    seedNote: { en: "Verified records have been reviewed by our research team using official websites and other relevant sources. Pending records require further confirmation.",
+                zh: "「已查證」的資料已由研究團隊對照官方網站及其他相關來源查核；「待查證」的資料仍需進一步確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
     kCore: { en: "core", zh: "核心" }, kOther: { en: "other potential", zh: "其他潛在" },
     kVerified: { en: "organizations verified", zh: "已查證機構" },
@@ -108,6 +110,7 @@
   try { lang = localStorage.getItem("tstp-lang") || "en"; } catch (e) { /* storage unavailable */ }
   var state = { cats: {}, tier: "all", q: "", prov: true, inv: true, topic: "all", sel: null };
   CATS.forEach(function (c) { state.cats[c.id] = true; });
+  state.ver = { yes: true, no: true };
 
   function t(k) { var v = T[k]; return v ? (v[lang] || v.en) : k; }
   function L2(o, base) { return lang === "zh" ? (o[base + "_zh"] || o[base + "_en"] || o[base] || "") : (o[base + "_en"] || o[base] || ""); }
@@ -126,6 +129,7 @@
     return D.companies.filter(function (c) {
       if (CAT[c.category] && cats.indexOf(c.category) < 0) { return false; }
       if (state.tier !== "all" && c.tier !== state.tier) { return false; }
+      if (!state.ver[c.verified === "yes" ? "yes" : "no"]) { return false; }
       if (q) {
         var cat = catOf(c);
         var hay = [c.name, c.city, c.area, cat.en, cat.zh, cat.sen, cat.szh].join(" ").toLowerCase();
@@ -140,6 +144,10 @@
     document.querySelectorAll("#tstp [data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("#tstp .tp-lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $("tp-built").textContent = D.built;
+    var brand = document.querySelector(".navbar-brand .navbar-title") || document.querySelector(".navbar-brand");
+    if (brand) { brand.textContent = t("title"); }
+    var navs = document.querySelectorAll(".navbar .nav-link .menu-text");
+    if (navs.length >= 2) { navs[0].textContent = t("navDash"); navs[1].textContent = t("navMethod"); }
     $("tp-q").placeholder = t("search");
     $("tp-q").setAttribute("aria-label", t("search"));
     $("tp-tier").innerHTML = ["all", "core", "other"].map(function (v) {
@@ -159,9 +167,9 @@
     var dated = D.news.map(function (x) { return x.date; }).filter(Boolean).sort();
     var latest = dated.length ? dated[dated.length - 1] : "–";
     var parts = lang === "zh"
-      ? [n + " " + t("kOrgs"), t("verified") + " " + ver + " / " + target, D.investments.length + " " + t("kInv") + "（" + money(sum) + " " + t("kInvSum") + "）", D.news.length + " " + t("kNews")]
-      : [n + " " + t("kOrgs"), ver + " of " + target + " " + t("kVerified"), D.investments.length + " " + t("kInv") + " (" + money(sum) + " " + t("kInvSum") + ")", D.news.length + " " + t("kNews")];
-    $("tp-kpis").innerHTML = '<p class="tp-summary">' + parts.map(esc).join(" · ") + "</p>";
+      ? [[n, "家服務機構"], [ver, "筆已查證"], [D.investments.length, "筆台商投資"], [D.news.length, "則新聞"]]
+      : [[n, "organizations"], [ver, "verified"], [D.investments.length, "investments"], [D.news.length, "news items"]];
+    $("tp-kpis").innerHTML = '<p class="tp-summary">' + parts.map(function (p) { return "<span><b>" + p[0] + "</b> " + esc(p[1]) + "</span>"; }).join("") + "</p>";
   }
 
   /* ---------- category chips ---------- */
@@ -173,6 +181,15 @@
         var n = D.companies.filter(function (x) { return x.category === c.id; }).length;
         return '<label class="tp-catrow" title="' + esc(c["s" + lang]) + '"><input type="checkbox" autocomplete="off" data-cat="' + c.id + '"' + (state.cats[c.id] ? " checked" : "") + "> <span>" + esc(c[lang]) + "</span> <b>" + n + "</b></label>";
       }).join("");
+  }
+
+  function renderStatus() {
+    var box = $("tp-status"); if (!box) { return; }
+    var nYes = D.companies.filter(function (x) { return x.verified === "yes"; }).length;
+    var rows = [["yes", t("verified"), nYes], ["no", t("pending"), D.companies.length - nYes]];
+    box.innerHTML = '<div class="tp-sidelabel">' + esc(t("thStatus")) + "</div>" + rows.map(function (r) {
+      return '<label class="tp-catrow"><input type="checkbox" autocomplete="off" data-ver="' + r[0] + '"' + (state.ver[r[0]] ? " checked" : "") + "> <span>" + esc(r[1]) + "</span> <b>" + r[2] + "</b></label>";
+    }).join("");
   }
 
   /* ---------- directory ---------- */
@@ -212,7 +229,7 @@
     return L.divIcon({ className: "", html: '<div class="tp-mk tp-mk-' + kind + (sel ? " sel" : "") + '"></div>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] });
   }
   function initMap() {
-    map = L.map("tp-map", { scrollWheelZoom: false }).setView([30.6, -96.4], 7);
+    map = L.map("tp-map", { scrollWheelZoom: true }).setView([30.6, -96.4], 7);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     layerProv = L.layerGroup().addTo(map);
     layerInv = L.layerGroup().addTo(map);
@@ -335,7 +352,7 @@
   }
 
   /* ---------- wiring ---------- */
-  function renderAll(fit) { renderStatic(); renderKpis(); renderCats(); renderList(); renderMap(fit); renderCharts(); renderNews(); renderInv(); }
+  function renderAll(fit) { renderStatic(); renderKpis(); renderCats(); renderStatus(); renderList(); renderMap(fit); renderCharts(); renderNews(); renderInv(); }
   function refilter() { renderCats(); renderList(); renderMap(true); }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -380,6 +397,10 @@ document.querySelectorAll("#tstp .tp-tabs button")
       var id = b.getAttribute("data-cat"); state.cats[id] = !state.cats[id]; refilter();
     });
     $("tp-q").addEventListener("input", function (e) { state.q = e.target.value; renderList(); renderMap(true); });
+    $("tp-status").addEventListener("change", function (e) {
+      var b = e.target.closest("[data-ver]"); if (!b) { return; }
+      state.ver[b.getAttribute("data-ver")] = b.checked; renderList(); renderMap(true);
+    });
     $("tp-tier").addEventListener("change", function (e) { state.tier = e.target.value; refilter(); });
     $("tp-layer-prov").addEventListener("change", function (e) { state.prov = e.target.checked; renderMap(true); });
     $("tp-layer-inv").addEventListener("change", function (e) { state.inv = e.target.checked; renderMap(true); });
