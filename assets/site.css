@@ -8,3 +8,14 @@
 body { font-family: "Inter", "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", Arial, sans-serif; }
 .navbar .navbar-logo { max-height: 26px; height: 26px; width: auto; margin-right: 6px; }
 .navbar #quarto-search .aa-DetachedSearchButton, .navbar #quarto-search .aa-DetachedSearchButtonIcon, .navbar #quarto-search .aa-DetachedSearchButtonIcon svg, .navbar #quarto-search svg { color: #FFFFFF !important; fill: #FFFFFF !important; opacity: 1 !important; }
+
+/* Review queue page */
+.rq table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1rem; }
+.rq th { text-align: left; font-weight: 600; color: #0C2340; border-bottom: 2px solid #0C2340; padding: 0.45rem 0.6rem; white-space: nowrap; }
+.rq td { border-bottom: 1px solid #D9E0EA; padding: 0.6rem; vertical-align: top; }
+.rq .rq-zh { color: #44546A; margin-top: 0.2rem; }
+.rq .rq-note { color: #5B6B80; font-size: 0.82rem; margin-top: 0.3rem; }
+.rq .rq-wait { display: inline-block; color: #8A5A00; background: #FFF4D6; border-radius: 3px; padding: 0.1rem 0.45rem; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+.rq .rq-count { color: #0C2340; }
+.rq .rq-btn { display: inline-block; background: #0C2340; color: #FFFFFF; text-decoration: none; padding: 0.5rem 0.9rem; border-radius: 3px; font-weight: 600; }
+.rq .rq-btn:hover { background: #C8102E; color: #FFFFFF; }

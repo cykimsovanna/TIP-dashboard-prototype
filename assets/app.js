@@ -57,7 +57,7 @@
                 zh: "彙整在地專業服務機構、台商投資動態與園區新聞，協助規劃赴德州設廠或設立據點的廠商。" },
     updated: { en: "Data built", zh: "資料更新" },
     noteTitle: { en: "About data verification", zh: "關於資料查證" },
-    navDash: { en: "Dashboard", zh: "儀表板" }, navMethod: { en: "Method and data", zh: "方法與資料" },
+    navDash: { en: "Dashboard", zh: "儀表板" }, navMethod: { en: "Method and data", zh: "方法與資料" }, navReview: { en: "Staff review", zh: "工作人員審核" },
     seedNote: { en: "Verified records have been reviewed by our research team using official websites and other relevant sources. Pending records require further confirmation.",
                 zh: "「已查證」的資料已由研究團隊對照官方網站及其他相關來源查核；「待查證」的資料仍需進一步確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
@@ -148,6 +148,7 @@
     if (brand) { brand.textContent = t("title"); }
     var navs = document.querySelectorAll(".navbar .nav-link .menu-text");
     if (navs.length >= 2) { navs[0].textContent = t("navDash"); navs[1].textContent = t("navMethod"); }
+    if (navs.length >= 3) { navs[2].textContent = t("navReview"); }
     $("tp-q").placeholder = t("search");
     $("tp-q").setAttribute("aria-label", t("search"));
     $("tp-tier").innerHTML = ["all", "core", "other"].map(function (v) {

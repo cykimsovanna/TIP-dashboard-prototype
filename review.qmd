@@ -1,0 +1,31 @@
+---
+title: "Staff review"
+---
+
+```{=html}
+<div class="rq">
+<p><b>工作人員審核區。</b> This area is for the project team only.</p>
+<p>New items found by AI search wait in a review queue. They are <b>not</b> shown on this website. A team member signs in, opens each source, and approves or rejects every row. Only approved rows appear in the dashboard.</p>
+<p>AI 搜尋找到的新資料會先進入待審核清單，<b>不會</b>顯示在本網站。團隊成員登入後開啟來源、逐筆核對，再核准或退回。只有核准的資料才會出現在儀表板。</p>
+<p><a class="rq-btn" href="https://github.com/login?return_to=%2Fcykimsovanna%2FTIP-project-draft%2Fblob%2Fauto-update-test%2Fagent%2FREVIEW_QUEUE.md" target="_blank" rel="noopener">Staff sign-in / 工作人員登入</a></p>
+<p class="rq-note">Sign-in uses GitHub. Only accounts that belong to the project team can open the queue. 登入使用 GitHub，只有專案團隊的帳號可以開啟待審核清單。</p>
+</div>
+```
+
+## How a row gets approved
+
+| Step | Who | What happens |
+|---|---|---|
+| 1. Propose | AI | Searches on a schedule, opens each page, and adds candidate rows to the review queue. It cannot add anything to the dashboard. |
+| 2. Check | Team member, signed in | Opens the source link and compares the row with the page (date, place, amount). |
+| 3. Approve or reject | Team member, signed in | Approves the row, or rejects it with a reason. The decision and the reviewer's name are recorded in the run log. |
+| 4. Publish | Automatic | The approved row moves into the dashboard data. The data check runs and the site rebuilds. |
+
+## 核准流程
+
+| 步驟 | 誰 | 做什麼 |
+|---|---|---|
+| 1. 提案 | AI | 定期搜尋、開啟每個頁面，把候選資料放進待審核清單。AI 無法直接把資料加進儀表板。 |
+| 2. 核對 | 已登入的團隊成員 | 開啟來源連結，對照日期、地點、金額是否與頁面一致。 |
+| 3. 核准或退回 | 已登入的團隊成員 | 核准該筆資料，或註明原因退回。決定與審核者姓名會寫入執行紀錄。 |
+| 4. 發布 | 自動 | 核准的資料移入儀表板資料，自動檢查後網站重新產生。 |

@@ -26,11 +26,25 @@ flowchart LR
 | 4. Human review | Team member | Follows `agent/REVIEW.md`: opens every source link and confirms the row says what the page says. |
 | 5. Merge | Team member | Merges the pull request. The row is now part of the dashboard. For companies, the reviewer sets `verified` to `yes`; the AI run leaves it as `no`. |
 
+## The review queue
+
+Rows that an AI run proposes go into `data/pending/news.csv` and `data/pending/investments.csv`. These files are **not** read by the dashboard. `scripts/build_data.py` writes them to `agent/REVIEW_QUEUE.md`, a page on GitHub with every waiting row and its source link. Because the repository is private, only signed-in team members can open it. The public site does not contain these rows; its **Staff review** page (`review.qmd`) only has the sign-in button.
+
+A team member opens the source, then runs one of:
+
+```
+python scripts/approve.py approve n015 --by "Your name"
+python scripts/approve.py reject n015 --by "Your name" --reason "page does not load"
+```
+
+`approve` moves the row into the dashboard data. `reject` removes it. Both write the reviewer's name to `agent/RUNLOG.md`. The reviewer then commits and pushes with their own GitHub account. An AI run must never run `approve.py`.
+
 ## What changes for the AI run
 
 Everything in `agent/PLAYBOOK.md` still applies, with these differences:
 
 - Work on a new branch `proposal/YYYY-MM-DD-topic`, not on `main`.
+- New news and investment rows go into `data/pending/`, never into `data/news.csv` or `data/investments.csv`.
 - New company rows are written with `verified = no`. Only the human reviewer changes it to `yes`.
 - Finish by opening a pull request that uses `.github/pull_request_template.md`.
 - Never merge your own pull request.
@@ -43,6 +57,7 @@ Everything in `agent/PLAYBOOK.md` still applies, with these differences:
 | Data check script | In place |
 | Automatic check on pull requests | Added in this branch |
 | Review checklist and pull request template | Added in this branch |
+| Review queue page and `scripts/approve.py` | Added in this branch |
 | First proposal, run by hand | See the pull request that introduces this file |
 | Schedule (daily and weekly runs start by themselves) | **Not set up yet** |
 
