@@ -194,8 +194,8 @@ HTML 查證表單要求完成上述五個面向的確認，方可核准該筆資
     var zh = document.getElementById("tip-method-zh");
     if (!control || !en || !zh) return;
     var labels = {
-      en: { title: "Methods and Data", brand: "Taiwan Industrial Park Information Portal", dashboard: "Dashboard", method: "Methods and Data", team: "Team" },
-      zh: { title: "方法與資料", brand: "美國產業園區資訊平台", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
+      en: { title: "Methods and Data", brand: "Taiwan Industrial Park Information Portal", dashboard: "Dashboard", method: "Methods and Data", team: "Team", staff: "Staff" },
+      zh: { title: "方法與資料", brand: "美國產業園區資訊平台", dashboard: "儀表板", method: "方法與資料", team: "研究團隊", staff: "工作人員" }
     };
     function setLanguage(value) {
       var lang = value === "zh" ? "zh" : "en";
@@ -215,7 +215,8 @@ HTML 查證表單要求完成上述五個面向的確認，方可核准該筆資
         var name = path.split("/").pop();
         var key = name === "index.html" || name === "index.qmd" || name === "" || name === "." ? "dashboard" :
           name === "about.html" || name === "about.qmd" ? "method" :
-          name === "team.html" || name === "team.qmd" ? "team" : null;
+          name === "team.html" || name === "team.qmd" ? "team" :
+          name === "staff.html" || name === "staff.qmd" ? "staff" : null;
         var label = link.querySelector(".menu-text");
         if (key && label) label.textContent = text[key];
       });
