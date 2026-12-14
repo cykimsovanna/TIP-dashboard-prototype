@@ -56,8 +56,8 @@
     subtitle: { en: "Local service providers, Taiwanese investments and park news for companies planning a plant or branch in Texas.",
                 zh: "彙整在地專業服務機構、台商投資動態與園區新聞，協助規劃赴德州設廠或設立據點的廠商。" },
     updated: { en: "Data built", zh: "資料更新" },
-    seedNote: { en: "Prototype with seed data. Organization names and categories come from MIRDC's preliminary list; map positions are approximate and contact details are pending verification by the collection agent.",
-                zh: "資料由專人逐筆對照各機構官方網站查證；標示「待查證」者尚未完成確認。" },
+    seedNote: { en: "Records marked \"Verified\" have been reviewed by a research team member using official websites and other relevant sources. Records marked \"Pending verification\" require further confirmation.",
+                zh: "標示「已查證」的資料，已由研究團隊成員對照官方網站及其他相關來源查核；標示「待查證」者仍需進一步確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
     kCore: { en: "core", zh: "核心" }, kOther: { en: "other potential", zh: "其他潛在" },
     kVerified: { en: "organizations verified", zh: "已查證機構" },
@@ -152,12 +152,10 @@
     var sum = D.investments.reduce(function (a, i) { return a + (i.amount_usd_m || 0); }, 0);
     var dated = D.news.map(function (x) { return x.date; }).filter(Boolean).sort();
     var latest = dated.length ? dated[dated.length - 1] : "–";
-    $("tp-kpis").innerHTML =
-      '<div class="tp-kpi"><div class="v">' + n + '</div><div class="l">' + esc(t("kOrgs")) + " · " + core + " " + esc(t("kCore")) + " + " + (n - core) + " " + esc(t("kOther")) + "</div></div>" +
-      '<div class="tp-kpi" style="border-top-color:var(--teal)"><div class="v">' + ver + " <small>/ " + target + '</small></div><div class="l">' + esc(t("kVerified")) +
-        '</div><div class="tp-meter" role="img" aria-label="' + ver + " / " + target + '"><i style="width:' + Math.min(100, Math.round(100 * ver / target)) + '%"></i></div></div>' +
-      '<div class="tp-kpi" style="border-top-color:var(--orange)"><div class="v">' + D.investments.length + '</div><div class="l">' + esc(t("kInv")) + " · " + esc(money(sum)) + " " + esc(t("kInvSum")) + "</div></div>" +
-      '<div class="tp-kpi" style="border-top-color:var(--navy)"><div class="v">' + D.news.length + '</div><div class="l">' + esc(t("kNews")) + " · " + esc(t("kNewsLatest")) + " " + esc(latest) + "</div></div>";
+    var parts = lang === "zh"
+      ? [n + " " + t("kOrgs"), t("verified") + " " + ver + " / " + target, D.investments.length + " " + t("kInv") + "（" + money(sum) + " " + t("kInvSum") + "）", D.news.length + " " + t("kNews")]
+      : [n + " " + t("kOrgs"), ver + " of " + target + " " + t("kVerified"), D.investments.length + " " + t("kInv") + " (" + money(sum) + " " + t("kInvSum") + ")", D.news.length + " " + t("kNews")];
+    $("tp-kpis").innerHTML = '<p class="tp-summary">' + parts.map(esc).join(" · ") + "</p>";
   }
 
   /* ---------- category chips ---------- */

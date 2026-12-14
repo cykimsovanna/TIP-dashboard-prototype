@@ -115,3 +115,7 @@
   #tstp .tp-head { flex-wrap: wrap; }
   #tstp .tp-head-side { align-items: flex-start; }
 }
+
+/* summary line replaces the four KPI boxes */
+#tstp .tp-kpis { display: block; margin: 12px 0 14px; }
+#tstp .tp-summary { margin: 0; color: var(--ink2); font-size: 14.5px; }
