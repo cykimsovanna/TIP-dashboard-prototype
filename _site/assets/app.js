@@ -52,12 +52,14 @@
 
   var T = {
     eyebrow: { en: "MIRDC · TEEMA · Houston, Texas", zh: "金屬中心 · 電電公會 · 德州休士頓" },
-    title: { en: "Taiwan Science and Technology Park in US: Houston setup resources", zh: "美國產業園區設廠服務資源儀表板（休士頓）" },
+    title: { en: "Taiwan Industrial Park Information Portal", zh: "美國產業園區資訊平台" },
     subtitle: { en: "Local service providers, Taiwanese investments and park news for companies planning a plant or branch in Texas.",
                 zh: "彙整在地專業服務機構、台商投資動態與園區新聞，協助規劃赴德州設廠或設立據點的廠商。" },
     updated: { en: "Data built", zh: "資料更新" },
     noteTitle: { en: "About data verification", zh: "關於資料查證" },
-    navDash: { en: "Dashboard", zh: "儀表板" }, navMethod: { en: "Method and data", zh: "方法與資料" },
+    navDash: { en: "Dashboard", zh: "儀表板" },
+navMethod: { en: "Methods and Data", zh: "方法與資料" },
+navTeam: { en: "Team", zh: "研究團隊" },
     seedNote: { en: "Verified records have been reviewed by our research team using official websites and other relevant sources. Pending records require further confirmation.",
                 zh: "「已查證」的資料已由研究團隊對照官方網站及其他相關來源查核；「待查證」的資料仍需進一步確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
@@ -147,7 +149,14 @@
     var brand = document.querySelector(".navbar-brand .navbar-title") || document.querySelector(".navbar-brand");
     if (brand) { brand.textContent = t("title"); }
     var navs = document.querySelectorAll(".navbar .nav-link .menu-text");
-    if (navs.length >= 2) { navs[0].textContent = t("navDash"); navs[1].textContent = t("navMethod"); }
+    if (navs.length >= 2) {
+  navs[0].textContent = t("navDash");
+  navs[1].textContent = t("navMethod");
+}
+
+if (navs.length >= 3) {
+  navs[2].textContent = t("navTeam");
+}
     $("tp-q").placeholder = t("search");
     $("tp-q").setAttribute("aria-label", t("search"));
     $("tp-tier").innerHTML = ["all", "core", "other"].map(function (v) {
