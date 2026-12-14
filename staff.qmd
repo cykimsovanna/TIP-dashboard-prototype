@@ -1,0 +1,134 @@
+---
+title: "Staff"
+toc: false
+---
+
+```{=html}
+<style>
+#tip-staff-switch { display: flex; justify-content: flex-end; margin: 0 0 1rem; }
+#tip-staff-switch .tip-lang { display: inline-flex; border: 1px solid #D8DFEA; border-radius: 4px; overflow: hidden; background: white; }
+#tip-staff-switch button { border: 0; background: transparent; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; color: #55627A; cursor: pointer; }
+#tip-staff-switch button[aria-pressed="true"] { background: #0C2340; color: white; }
+#tip-staff-switch button:focus-visible { outline: 2px solid #1F5FA8; outline-offset: -3px; }
+#tip-staff-switch[hidden], #tip-staff-en[hidden], #tip-staff-zh[hidden] { display: none !important; }
+</style>
+<div id="tip-staff-switch" hidden>
+  <div class="tip-lang" role="group" aria-label="Language / 語言">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">繁中</button>
+  </div>
+</div>
+```
+
+::: {#tip-staff-en lang="en"}
+
+## Staff review {#staff-review}
+
+This area is for the project team. New items found by AI search wait in a review queue. They are **not** shown on this website. A team member signs in, opens each source, and approves or rejects every item.
+
+```{=html}
+<div class="staff-box">
+<a class="staff-btn" href="https://github.com/login?return_to=%2Fericadgjl-huang%2Ftip-review-lab%2Flabels%2Freview" target="_blank" rel="noopener">Staff sign-in</a>
+<div class="staff-note">Sign-in uses GitHub. Only accounts invited by the project team can open the review queue.</div>
+</div>
+```
+
+## How an item is reviewed {#how-an-item-is-reviewed}
+
+| Step | Who | What happens |
+|---|---|---|
+| 1. Propose | AI | Searches for news every night, and puts a few candidate items in the review queue with its own notes on what to double-check. It cannot add anything to the dashboard. |
+| 2. Check | Team member, signed in | Opens the source, then pastes the article text and a screenshot into the item. |
+| 3. Compare | AI | Replies with a table that compares the proposed item with what the team member pasted. This only assists the reviewer. |
+| 4. Decide | Team member, signed in | Corrects the item if needed, then approves or rejects it. The decision and the reviewer's account are recorded. |
+
+## Status {#staff-status}
+
+This is a pilot. It runs in a separate private workspace and covers news items only. Approved items are not yet published to this website automatically.
+
+:::
+
+::: {#tip-staff-zh lang="zh-Hant" hidden="hidden"}
+
+## 工作人員審核 {#staff-review-zh}
+
+本區僅供專案團隊使用。AI 搜尋找到的新資料會先進入待審核清單，**不會**顯示在本網站。團隊成員登入後開啟來源，逐筆核准或退回。
+
+```{=html}
+<div class="staff-box">
+<a class="staff-btn" href="https://github.com/login?return_to=%2Fericadgjl-huang%2Ftip-review-lab%2Flabels%2Freview" target="_blank" rel="noopener">工作人員登入</a>
+<div class="staff-note">登入使用 GitHub，只有專案團隊邀請的帳號可以開啟待審核清單。</div>
+</div>
+```
+
+## 審核流程 {#how-an-item-is-reviewed-zh}
+
+| 步驟 | 誰 | 做什麼 |
+|---|---|---|
+| 1. 提案 | AI | 每晚搜尋新聞，將數則候選資料放入待審核清單，並註明需要再確認的地方。AI 無法直接將資料加入儀表板。 |
+| 2. 核對 | 已登入的團隊成員 | 開啟來源，將新聞內文與頁面截圖貼到該筆資料下。 |
+| 3. 比對 | AI | 回覆一張表格，比對提案內容與團隊成員貼上的材料。此步驟僅供審核者參考。 |
+| 4. 決定 | 已登入的團隊成員 | 視需要修正資料，再核准或退回。決定與審核者帳號均留下紀錄。 |
+
+## 目前狀態 {#staff-status-zh}
+
+此功能為試行階段，在另一個不公開的工作區運作，目前只涵蓋新聞。核准的資料尚未自動發布到本網站。
+
+:::
+
+```{=html}
+<script>
+(function () {
+  "use strict";
+  function initStaffLanguage() {
+    var control = document.getElementById("tip-staff-switch");
+    var en = document.getElementById("tip-staff-en");
+    var zh = document.getElementById("tip-staff-zh");
+    if (!control || !en || !zh) return;
+    var labels = {
+      en: { title: "Staff", brand: "Taiwan Industrial Park Information Portal", dashboard: "Dashboard", method: "Methods and Data", team: "Team", staff: "Staff" },
+      zh: { title: "工作人員", brand: "美國產業園區資訊平台", dashboard: "儀表板", method: "方法與資料", team: "研究團隊", staff: "工作人員" }
+    };
+    function setLanguage(value) {
+      var lang = value === "zh" ? "zh" : "en";
+      var text = labels[lang];
+      en.hidden = lang !== "en";
+      zh.hidden = lang !== "zh";
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      control.querySelectorAll("button[data-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+      var heading = document.querySelector("#title-block-header h1.title");
+      if (heading) heading.textContent = text.title;
+      var brand = document.querySelector(".navbar-brand .navbar-title");
+      if (brand) brand.textContent = text.brand;
+      document.querySelectorAll(".navbar .nav-link").forEach(function (link) {
+        var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
+        var name = path.split("/").pop();
+        var key = name === "index.html" || name === "index.qmd" || name === "" || name === "." ? "dashboard" :
+          name === "about.html" || name === "about.qmd" ? "method" :
+          name === "team.html" || name === "team.qmd" ? "team" :
+          name === "staff.html" || name === "staff.qmd" ? "staff" : null;
+        var label = link.querySelector(".menu-text");
+        if (key && label) label.textContent = text[key];
+      });
+      document.title = text.title + " | " + text.brand;
+      try { localStorage.setItem("tstp-lang", lang); } catch (e) { /* storage unavailable */ }
+    }
+    control.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (b) setLanguage(b.getAttribute("data-lang"));
+    });
+    var lang = "en";
+    try { lang = localStorage.getItem("tstp-lang") || "en"; } catch (e) { /* storage unavailable */ }
+    setLanguage(lang);
+    control.hidden = false;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initStaffLanguage);
+  } else {
+    initStaffLanguage();
+  }
+})();
+</script>
+```

@@ -133,3 +133,9 @@ body { font-family: "Inter", "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", A
   max-height: 26px !important;
   width: auto;
 }
+
+/* Staff page */
+.staff-box { margin: 0.5rem 0 1.5rem; }
+.staff-box .staff-btn { display: inline-block; background: #0C2340; color: #FFFFFF; text-decoration: none; padding: 0.55rem 1rem; border-radius: 3px; font-weight: 600; }
+.staff-box .staff-btn:hover { background: #C8102E; color: #FFFFFF; }
+.staff-box .staff-note { color: #5B6B80; font-size: 0.88rem; margin-top: 0.5rem; }

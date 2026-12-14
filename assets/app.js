@@ -60,6 +60,7 @@
     navDash: { en: "Dashboard", zh: "儀表板" },
 navMethod: { en: "Methods and Data", zh: "方法與資料" },
 navTeam: { en: "Team", zh: "研究團隊" },
+navStaff: { en: "Staff", zh: "工作人員" },
     seedNote: { en: "Verified records have been reviewed by our research team using official websites and other relevant sources. Pending records require further confirmation.",
                 zh: "「已查證」的資料已由研究團隊對照官方網站及其他相關來源查核；「待查證」的資料仍需進一步確認。" },
     kOrgs: { en: "service organizations listed", zh: "家在地服務機構" },
@@ -156,6 +157,10 @@ navTeam: { en: "Team", zh: "研究團隊" },
 
 if (navs.length >= 3) {
   navs[2].textContent = t("navTeam");
+}
+
+if (navs.length >= 4) {
+  navs[3].textContent = t("navStaff");
 }
     $("tp-q").placeholder = t("search");
     $("tp-q").setAttribute("aria-label", t("search"));

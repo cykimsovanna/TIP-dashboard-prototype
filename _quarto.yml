@@ -6,6 +6,7 @@ project:
     - index.qmd
     - about.qmd
     - team.qmd
+    - staff.qmd
   resources:
     - assets/**
 
@@ -21,6 +22,8 @@ website:
         text: Methods and Data
       - href: team.qmd
         text: Team
+      - href: staff.qmd
+        text: Staff
 
 format:
   html:
