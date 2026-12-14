@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Method and data – Taiwan Industrial Park in US</title>
+<title>Methods and Data – Taiwan Industrial Park in US</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -4761,7 +4761,7 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Method and data</h1>
+<h1 class="title">Methods and Data</h1>
 </div>
 
 
@@ -4795,10 +4795,11 @@ vertical-align: -.125em;
 <div id="tip-method-en" lang="en">
 <section id="what-this-site-is" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-site-is">What this site is</h2>
-<p>A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research &amp; Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs.</p>
+<p>This website was developed as a prototype for the Taiwan Industrial Park in US (美國產業園區), with an initial focus on Texas. Its main purpose is to provide Taiwanese companies that are looking to establish a manufacturing facility or an office in the U.S. with information about local service organizations, Taiwanese investment activity and news pertaining to the project. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research &amp; Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs.</p>
 </section>
 <section id="where-the-data-comes-from" class="level2">
 <h2 class="anchored" data-anchor-id="where-the-data-comes-from">Where the data comes from</h2>
+<p>The dashboard draws on three main datasets, as shown in the table below. For the service directory, the preliminary list provided by MIRDC served as the basis for identifying organizations, which was later supplemented with further research. The investment and news datasets are based on publicly available reports and announcements, with links to their respective sources.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -4813,59 +4814,97 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td>Service organizations</td>
-<td>MIRDC’s preliminary survey list and organizations found by search, then each organization’s own website</td>
+<td>MIRDC’s preliminary survey list, supplementary research and the organizations’ official websites</td>
 </tr>
 <tr class="even">
 <td>Taiwanese investments</td>
-<td>Government press releases, economic development organizations and news reports, linked per row</td>
+<td>Government press releases, economic development organizations and news reports</td>
 </tr>
 <tr class="odd">
 <td>News</td>
-<td>Public news and official pages, linked per item</td>
+<td>Public news reports and official websites</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="how-records-are-verified" class="level2">
 <h2 class="anchored" data-anchor-id="how-records-are-verified">How records are verified</h2>
-<p>Every record is checked by a member of the research team.</p>
-<ol type="1">
-<li>A team member opens the organization’s own website, or the original press release or news report.</li>
-<li>The address, general phone number, general email, source link and the date checked are recorded from that page.</li>
-<li>If the page does not load or does not show a detail, that detail is left blank. It is not filled in from memory or from another site.</li>
-<li>The record is marked <strong>Verified</strong> when the page confirms it. Otherwise it stays <strong>Pending verification</strong>.</li>
-</ol>
-<p>AI tools were used to search for candidate sources and to draft text. They were not used to verify records.</p>
-<p>Contact details change over time. Each record keeps the date it was last checked, and records should be checked again on a regular schedule.</p>
+<p>Given the number of organizations and the different types of information that had to be collected for each one, it was necessary to establish a common set of procedures for all team members. The organizations were first grouped by their respective service areas, and interactive HTML checklists were developed to facilitate the collection and verification of data. Each checklist contained the existing records along with links to potential sources and notes on specific fields that needed further research. This allowed team members to work with the data that had already been collected rather than having to start from scratch. However, the information that was initially provided in the checklists still had to be verified.</p>
+<p>The information for each organization was divided into five groups, as outlined below.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Review area</th>
+<th>Information checked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identity and operating status</td>
+<td>Organization name, legal name and established Chinese name (where available), operating status and official website</td>
+</tr>
+<tr class="even">
+<td>Local office and contact</td>
+<td>Physical office address, city, state, ZIP code and publicly available organizational contact information</td>
+</tr>
+<tr class="odd">
+<td>Services and language</td>
+<td>Types of services offered, documented Chinese-language capabilities, and notes on the organization and any limitations</td>
+</tr>
+<tr class="even">
+<td>Source review</td>
+<td>Links to the sources consulted, any details that remain unresolved, and neighborhood or district information where available</td>
+</tr>
+<tr class="odd">
+<td>Geographic information</td>
+<td>County (where applicable), latitude, longitude and the precision of the map location</td>
+</tr>
+</tbody>
+</table>
+<p>AI tools were used throughout this process to help identify potential sources, extract relevant information and draft descriptions of the services offered by each organization. The team members were nonetheless responsible for checking the information against the original sources themselves, such as the organizations’ official websites and other relevant public documents. Geographic information was also checked against appropriate geographic sources. For the investment and news datasets, the information was reviewed against the original reports or official announcements.</p>
+<p>Each of the five groups in the HTML checklist had to be checked before a record could be approved. The checklist also had a built-in mechanism to check for missing required fields, improperly formatted source URLs and inconsistencies in geographic information. If any of the research fields were changed following approval, the approval status would be reset so that the affected fields could be checked again. Once approved, the records could be exported in CSV format, with the date of verification recorded for each one. Records that had yet to be approved and backups of the review could be exported separately. In cases where certain information could not be obtained or confirmed, the corresponding fields were left blank or marked as unknown.</p>
+</section>
+<section id="data-integration-and-quality-control" class="level2">
+<h2 class="anchored" data-anchor-id="data-integration-and-quality-control">Data integration and quality control</h2>
+<p>As the data were collected separately by different members of the team, they had to be consolidated and standardized before they could be used in the dashboard. This procedure was conducted in R, resulting in a single dataset for the service directory containing 27 variables. The category codes, data types and formats for missing values were made consistent across the files. The record identifiers, verification statuses and geographic fields were also checked for inconsistencies, while the original verification statuses and dates were retained. Note that the process of compiling the data does not in itself constitute verification of the information.</p>
+<p>A script written in Python is used to check the structure of the data and generate the data file needed for the dashboard, which was built using Quarto. While this step helps identify problems with the data prior to rendering the website, the accuracy of the information still depends on the research conducted by the team. Details such as an organization’s address, contact information and operating status may also change over time, which is why the data should be reviewed periodically.</p>
 </section>
 <section id="how-new-data-is-added" class="level2">
 <h2 class="anchored" data-anchor-id="how-new-data-is-added">How new data is added</h2>
-<p>New news items and investments follow an “AI proposes, a person verifies” workflow.</p>
+<p>For the current prototype, new records are collected and reviewed by the research team before being incorporated into the existing data files.</p>
+<section id="future-development-ai-assisted-updates" class="level3">
+<h3 class="anchored" data-anchor-id="future-development-ai-assisted-updates">Future development: AI-assisted updates</h3>
+<p>One aspect of the project that is still under development concerns how the data, particularly those pertaining to news and Taiwanese investments, can be kept up to date with the help of AI. The approach being explored is to have AI identify potential additions to the datasets, which would then be subject to human review. The proposed process is outlined below.</p>
 <ol type="1">
-<li><strong>Propose.</strong> An AI search looks for new reports, opens each page, and puts candidate rows in a review queue. The queue is not shown on this site, and the AI cannot add anything to the dashboard.</li>
-<li><strong>Check.</strong> A team member signs in, opens each source, and compares the row with the page (date, place, amount).</li>
-<li><strong>Approve or reject.</strong> The team member approves the row, or rejects it with a reason. The reviewer’s name and the decision are recorded.</li>
-<li><strong>Publish.</strong> Approved rows move into the dashboard data. An automatic check confirms the data files are valid before the site is rebuilt.</li>
+<li><strong>Propose.</strong> AI is used to search for relevant reports and generate a list of potential new records, along with links to their respective sources.</li>
+<li><strong>Check.</strong> A member of the research team reviews each source to confirm details such as the date, location and amount of an investment, as well as whether the investment is still being planned or has been confirmed.</li>
+<li><strong>Approve or reject.</strong> The reviewer determines whether the information is sufficiently supported by the sources. If a record is rejected, the reason for doing so would be documented along with the decision.</li>
+<li><strong>Publish.</strong> Records that have been approved may be incorporated into the existing datasets once the structural checks and review have been completed, after which the website can be rebuilt.</li>
 </ol>
-<p>This workflow was tested with one round in December 2026. For now a team member starts each AI search by hand. Running it automatically on a schedule is planned and not yet turned on.</p>
+<p>An initial test of this approach was conducted in December 2026 in a separate development branch. It has yet to be implemented in the current version of the website. Further development may include running these searches on a regular schedule and developing a dedicated review interface that team members can sign in to. Information generated by AI will not be published automatically without human approval.</p>
+</section>
 </section>
 <section id="how-to-read-the-directory" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-the-directory">How to read the directory</h2>
 <ul>
-<li><strong>Verified</strong> means the address, a general phone number or email, and the website were confirmed on the organization’s own pages, with the page and date recorded.</li>
-<li><strong>Pending verification</strong> means the page could not confirm the record yet. Its map position may be approximate.</li>
-<li><strong>Chinese-language service</strong> is recorded as “yes” only when the organization’s website shows it. Otherwise it is “Need inquiry”.</li>
-<li><strong>L1 to L5</strong> is MIRDC’s engagement scale: L1 initial survey, L2 contact obtained, L3 interview done, L4 referral mechanism set up, L5 plant setup facilitated. All organizations are at L1 for now, because no interviews have taken place yet.</li>
-<li>A listing reflects the survey’s scope. It is not a confirmed partnership or an endorsement.</li>
+<li><strong>Verified</strong> means that the information has been reviewed by a member of the research team against official websites or other relevant sources. It does not necessarily mean that information was available for every field or that the record has undergone an independent audit.</li>
+<li><strong>Pending verification</strong> means that the record still requires further confirmation. Note that some locations on the map may be approximate if the precise location of an office could not be established, even if the organization itself has been verified.</li>
+<li><strong>Chinese-language service</strong> is indicated as “yes” only in cases where there is documented evidence that the organization provides such services. However, this does not necessarily mean that they are available at every office. In cases where there is insufficient information, further inquiry is needed.</li>
+<li><strong>L1 to L5</strong> refers to the scale provided by MIRDC to denote the extent of engagement with each organization: L1 (initial survey), L2 (contact obtained), L3 (interview done), L4 (referral mechanism set up) and L5 (plant setup facilitated). These values are retained in the underlying dataset, and all organizations are currently at L1, as no interviews have been conducted yet.</li>
+<li>The organizations included in the directory fall within the scope of the survey. Their inclusion does not imply that a partnership has been established or that the organization is endorsed by the project.</li>
 </ul>
 </section>
 <section id="public-data-and-member-data" class="level2">
 <h2 class="anchored" data-anchor-id="public-data-and-member-data">Public data and member data</h2>
-<p>This site and its repository hold general data only: organization names, service areas, office locations and switchboard-level contact details. No personal names, phone numbers or email addresses are recorded. Named contacts, interview notes and referral status are member data. They are stored separately and are not published here.</p>
+<p>The information made available in the public service directory is primarily at the organizational level, such as the names of organizations, their areas of service, office locations and general business contact information. More detailed information, including the names and contact details of individual representatives, interview notes and the status of referrals, is intended for a future member area with restricted access and is not published as part of the current directory.</p>
 </section>
 <section id="nine-service-areas" class="level2">
 <h2 class="anchored" data-anchor-id="nine-service-areas">Nine service areas</h2>
-<p>The dashboard shows the current number of organizations next to each area.</p>
+<p>The organizations are classified into nine service areas, as listed below. The number of organizations within each group is shown on the dashboard.</p>
 <ol type="1">
 <li>Government investment promotion</li>
 <li>Legal, accounting and tax</li>
@@ -4882,7 +4921,7 @@ vertical-align: -.125em;
 <div id="tip-method-zh" lang="zh-Hant" hidden="hidden">
 <section id="what-this-site-is-zh" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-site-is-zh">本網站簡介</h2>
-<p>本網站為資訊儀表板的可運作原型，旨在協助規劃赴美國產業園區設廠或設立據點的台灣企業，初期以德州為主。本計畫由台灣區電機電子工業同業公會（TEEMA，簡稱電電公會）主導，金屬工業研究發展中心（MIRDC，簡稱金屬中心）執行，並由經濟部產業園區管理局提供部分經費補助。</p>
+<p>本網站為資訊儀表板的可運作原型，旨在協助規劃赴美國產業園區設廠或設立據點的台灣企業，初期以德州為主。網站提供在地服務機構、台商投資動態及與本計畫相關的新聞資訊。本計畫由台灣區電機電子工業同業公會（TEEMA，簡稱電電公會）主導，金屬工業研究發展中心（MIRDC，簡稱金屬中心）執行，並由經濟部產業園區管理局提供部分經費補助。</p>
 </section>
 <section id="where-the-data-comes-from-zh" class="level2">
 <h2 class="anchored" data-anchor-id="where-the-data-comes-from-zh">資料來源</h2>
@@ -4915,40 +4954,78 @@ vertical-align: -.125em;
 </section>
 <section id="how-records-are-verified-zh" class="level2">
 <h2 class="anchored" data-anchor-id="how-records-are-verified-zh">資料查證方式</h2>
-<p>每筆資料均由研究團隊成員進行查核。</p>
-<ol type="1">
-<li>團隊成員開啟機構的官方網站、原始新聞稿或新聞報導。</li>
-<li>依據該網頁記錄地址、一般聯絡電話、一般聯絡電子郵件、來源連結及查核日期。</li>
-<li>若網頁無法開啟或未提供某項資訊，該欄位保留空白，不憑記憶或其他網站補填。</li>
-<li>網頁能佐證的資料標示為 <strong>已查證</strong>；否則維持 <strong>待查證</strong>。</li>
-</ol>
-<p>AI 工具用於搜尋候選資料來源及草擬文字，不用於資料查證。</p>
-<p>聯絡資訊可能隨時間變動。每筆資料均保留最近一次查核日期，並應定期重新查核。</p>
+<p>目前的原型採用 AI 輔助研究與人工查證。研究團隊依服務領域整理金屬中心初版調查名單及補充蒐集的資料，並開發互動式 HTML 查證表單，提供標準化欄位、預先填入的資料、來源連結及各筆資料的查核重點，以利一致的查核作業。建議來源與既有欄位內容僅供研究參考，不代表已確認其正確性。</p>
+<p>結構化查核涵蓋以下五個面向：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>查核面向</th>
+<th>查核內容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>機構身分與營運狀態</td>
+<td>機構名稱、可查得的法定名稱與正式中文名稱、營運狀態及官方網站</td>
+</tr>
+<tr class="even">
+<td>在地據點與聯絡資訊</td>
+<td>實際辦公地點、城市、州別、郵遞區號及公開的機構聯絡資訊</td>
+</tr>
+<tr class="odd">
+<td>服務內容與語言能力</td>
+<td>相關服務、具佐證資料的中文服務能力、研究備註及限制</td>
+</tr>
+<tr class="even">
+<td>資料來源查核</td>
+<td>佐證連結、待釐清事項，以及有資料支持的社區或區域資訊</td>
+</tr>
+<tr class="odd">
+<td>地理資訊</td>
+<td>郡別（如適用）、緯度、經度及地圖定位精度</td>
+</tr>
+</tbody>
+</table>
+<p>團隊成員查閱官方網站、相關公開文件及地理資訊來源。AI 工具協助搜尋來源、擷取資訊及草擬服務說明；團隊成員負責對照原始來源進行查核。投資與新聞資料則依據所引用的報導或官方公告查核。</p>
+<p>HTML 查證表單要求完成上述五個面向的確認，方可核准該筆資料。系統會自動檢查必填欄位、來源網址格式及地理資訊的一致性。修改研究欄位後，原有核准狀態即失效，並須重新完成受影響的查核項目。核准資料可匯出為 CSV 檔案，並記錄查核日期；未核准的候選資料及查核備份亦可分別匯出。缺漏或無法佐證的資訊保留空白或標示為未知，不自行推測補填。</p>
+</section>
+<section id="data-integration-and-quality-control-zh" class="level2">
+<h2 class="anchored" data-anchor-id="data-integration-and-quality-control-zh">資料整合與品質控管</h2>
+<p>研究團隊使用 R 將各成員的資料整合為包含 27 個欄位的標準化名錄。整合過程統一類別代碼、資料型態及缺漏值的處理方式，並檢查資料識別碼、查證狀態及地理欄位的一致性。保留原有的人工查證狀態及查核日期；資料整合本身並不代表內容已獲查證。</p>
+<p>透過 Python 資料驗證與建置程式檢查資料結構，並產生 Quarto 網站所需的儀表板資料。這些自動化檢查有助於發現結構性問題，但無法取代人工查證。辦公地址、聯絡資訊及營運狀態可能隨時間變動，因此建議定期重新查核。</p>
 </section>
 <section id="how-new-data-is-added-zh" class="level2">
 <h2 class="anchored" data-anchor-id="how-new-data-is-added-zh">新資料如何加入</h2>
-<p>新的新聞與投資資料採用「AI 提案、人工查證」的流程。</p>
+<p>目前的原型由研究團隊透過人工蒐集、查證及資料檔案整合進行更新。</p>
+<section id="後續發展ai-輔助資料更新" class="level3">
+<h3 class="anchored" data-anchor-id="後續發展ai-輔助資料更新">後續發展：AI 輔助資料更新</h3>
+<p>研究團隊正在測試「AI 提案、人工查證」的流程，作為未來更新新聞及投資資料的方式：</p>
 <ol type="1">
-<li><strong>提案。</strong> AI 搜尋新的報導、開啟每個頁面，將候選資料放入待審核清單。待審核清單不會顯示在本網站，AI 也無法直接將資料加入儀表板。</li>
-<li><strong>核對。</strong> 團隊成員登入後開啟每個來源，對照日期、地點、金額是否與頁面一致。</li>
-<li><strong>核准或退回。</strong> 團隊成員核准該筆資料，或註明原因退回。審核者姓名與決定均留下紀錄。</li>
-<li><strong>發布。</strong> 核准的資料移入儀表板資料，並在網站重新產生前由自動檢查確認資料檔格式正確。</li>
+<li><strong>提案。</strong> AI 搜尋相關報導，整理候選資料供審核，並附上佐證來源連結。</li>
+<li><strong>核對。</strong> 團隊成員開啟原始來源，核對候選資料中的日期、地點、金額，以及投資案屬於規劃中或已確認等資訊。</li>
+<li><strong>核准或退回。</strong> 審核者核准有來源佐證的資料，或註明原因退回。規劃中的流程將保留審核決定的紀錄。</li>
+<li><strong>發布。</strong> 核准資料經結構檢查及審核後，方可整合至儀表板資料並重新建置網站。</li>
 </ol>
-<p>此流程已於 2026 年 12 月實際測試一輪。目前每次 AI 搜尋由團隊成員手動啟動；依排程自動執行為規劃中的功能，尚未啟用。</p>
+<p>2026 年 12 月已於獨立開發分支進行初步測試。此實驗性流程尚未部署於目前的原型。排程更新及具身分驗證功能的專用審核介面均為後續發展項目。AI 產生的資料未經人工核准，不會自動發布。</p>
+</section>
 </section>
 <section id="how-to-read-the-directory-zh" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-the-directory-zh">如何使用服務機構名錄</h2>
 <ul>
-<li><strong>已查證</strong>：已透過機構官方網頁確認地址、一般聯絡電話或電子郵件，以及網站，並記錄來源網頁及查核日期。</li>
-<li><strong>待查證</strong>：目前尚無法透過網頁確認該筆資料，其地圖位置可能僅為概略位置。</li>
-<li><strong>中文服務</strong>：僅在機構網站明確提供相關資訊時標示為「yes」（是），否則標示為「Need inquiry」（需洽詢）。</li>
-<li><strong>L1 至 L5</strong> 為金屬中心的合作進度分級：L1 初步盤查、L2 取得聯絡窗口、L3 完成訪談、L4 建立轉介機制、L5 促成設廠。目前所有機構均為 L1，因尚未進行訪談。</li>
+<li><strong>已查證</strong>：研究團隊成員已對照官方網站或其他相關來源查核該筆資料。不代表所有欄位均有資料或已經獨立稽核。</li>
+<li><strong>待查證</strong>：該筆資料仍需進一步確認。無法取得精確地點時，無論查證狀態為何，地圖位置均可能僅為概略位置。</li>
+<li><strong>中文服務</strong>：僅在有明確資料佐證時標示為「yes」（是）。特定據點是否提供中文服務仍可能需要進一步確認；佐證不足時，仍需進一步洽詢。</li>
+<li><strong>L1 至 L5</strong> 為底層資料保留的金屬中心合作進度分級：L1 初步盤查、L2 取得聯絡窗口、L3 完成訪談、L4 建立轉介機制、L5 促成設廠。目前所有機構均為 L1，因尚未進行訪談。</li>
 <li>列入名錄僅代表屬於本次調查範圍，不代表已確認合作或獲得推薦背書。</li>
 </ul>
 </section>
 <section id="public-data-and-member-data-zh" class="level2">
 <h2 class="anchored" data-anchor-id="public-data-and-member-data-zh">公開資料與會員資料</h2>
-<p>本網站及其儲存庫僅保存一般資料，包括機構名稱、服務領域、辦公地點及機構層級的聯絡資訊。不記錄個人姓名、個人電話或個人電子郵件地址。具名聯絡窗口、訪談紀錄及轉介狀態屬於會員資料，另行保存，不在此公開。</p>
+<p>公開服務機構名錄包含機構層級的資訊，包括名稱、服務領域、辦公地點及一般業務聯絡資訊。具名聯絡窗口、個人聯絡資訊、訪談紀錄及轉介狀態規劃於未來限制存取的會員專區提供，不會作為目前服務機構名錄的公開內容。</p>
 </section>
 <section id="nine-service-areas-zh" class="level2">
 <h2 class="anchored" data-anchor-id="nine-service-areas-zh">九大服務領域</h2>
@@ -4975,7 +5052,7 @@ vertical-align: -.125em;
     var zh = document.getElementById("tip-method-zh");
     if (!control || !en || !zh) return;
     var labels = {
-      en: { title: "Method and data", brand: "Taiwan Science and Technology Park in US: Houston setup resources", dashboard: "Dashboard", method: "Method and data", team: "Team" },
+      en: { title: "Methods and Data", brand: "Taiwan Science and Technology Park in US: Houston setup resources", dashboard: "Dashboard", method: "Methods and Data", team: "Team" },
       zh: { title: "方法與資料", brand: "美國產業園區設廠服務資源儀表板（休士頓）", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
     };
     function setLanguage(value) {
