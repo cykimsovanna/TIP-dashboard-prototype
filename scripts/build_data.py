@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validate the CSV data and write _data.html, which index.qmd includes.
+"""Validate the CSV data and write _data.html, which index.qmd includes,
+and agent/REVIEW_QUEUE.md (the review queue, visible to the team on GitHub).
 
 Runs automatically before `quarto render` (see _quarto.yml, project.pre-render).
 Run `python3 scripts/build_data.py --check` to validate without writing.
@@ -49,6 +50,92 @@ def read(name):
     return rows
 
 
+
+
+def read_pending(name):
+    """Rows an AI run proposed that no person has approved yet."""
+    path = DATA / "pending" / name
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def check_pending(out, errors):
+    pending = {"news": read_pending("news.csv"), "investments": read_pending("investments.csv")}
+    live_ids = {r["id"] for r in out["news"]} | {r["id"] for r in out["investments"]}
+    live_urls = {r["url"] for r in out["news"]}
+    seen = set()
+    for kind, rows in pending.items():
+        link = "url" if kind == "news" else "source_url"
+        for i, row in enumerate(rows, start=2):
+            where = f"pending/{kind}.csv line {i}"
+            for col in ("id", link, "proposed_on"):
+                if not (row.get(col) or "").strip():
+                    errors.append(f"{where}: missing {col}")
+            if not (row.get(link) or "").startswith(("http://", "https://")):
+                errors.append(f"{where}: {link} must be a web address")
+            if row.get("id") in live_ids or row.get("id") in seen:
+                errors.append(f"{where}: id {row.get('id')} is already used")
+            seen.add(row.get("id"))
+            if kind == "news":
+                if row.get("topic") not in TOPICS:
+                    errors.append(f"{where}: unknown topic {row.get('topic')}")
+                if row.get("url") in live_urls:
+                    errors.append(f"{where}: this url is already in news.csv")
+    return pending
+
+
+def queue_markdown(pending):
+    """agent/REVIEW_QUEUE.md: the review queue as a page on GitHub.
+
+    The repository is private, so only signed-in team members can open it.
+    The public site does not contain these rows.
+    """
+    def cell(text):
+        return (text or "").replace("|", "/").replace("\n", " ").strip()
+
+    items = []
+    for row in pending["news"]:
+        items.append((row.get("date", ""), row["id"], "News", cell(row.get("title_en")), cell(row.get("title_zh")), cell(row.get("source")), row.get("url", ""), row))
+    for row in pending["investments"]:
+        items.append((row.get("date", ""), row["id"], "Investment", cell(row.get("company")) + ": " + cell(row.get("summary_en")), cell(row.get("summary_zh")), cell(row.get("source_name")), row.get("source_url", ""), row))
+    lines = [
+        "# Review queue / 待審核清單",
+        "",
+        "This file is written by `scripts/build_data.py`. Do not edit it by hand.",
+        "",
+        "Rows below were proposed by an AI run. They are **not** in the dashboard. A team member opens each source, then approves or rejects the row.",
+        "",
+        "以下是 AI 搜尋後提出的資料，**尚未**放進儀表板。團隊成員開啟來源核對後，再核准或退回。",
+        "",
+    ]
+    if not items:
+        lines += ["**Nothing is waiting for review. 目前沒有待審核的資料。**", ""]
+    else:
+        lines += [f"**{len(items)} waiting for review / {len(items)} 筆待審核**", "",
+                  "| ID | Type | Date | Proposed row | 提案內容 | Source | AI note | Proposed |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for date, rid, kind, en, zh, source, url, row in sorted(items, reverse=True):
+            lines.append(f"| `{rid}` | {kind} | {date} | {en} | {zh} | [{source}]({url}) | {cell(row.get('note'))} | {cell(row.get('proposed_on'))}, {cell(row.get('proposed_by'))} |")
+        lines.append("")
+    lines += [
+        "## How to approve or reject / 如何核准或退回",
+        "",
+        "1. Open the source link and compare the row with the page (see `agent/REVIEW.md`).",
+        "2. Run one of these in the project folder:",
+        "",
+        "```",
+        'python scripts/approve.py approve n015 --by "Your name"',
+        'python scripts/approve.py reject n015 --by "Your name" --reason "page does not load"',
+        "```",
+        "",
+        "3. Commit and push with your own GitHub account. Your name is recorded in `agent/RUNLOG.md`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def num(value):
     value = (value or "").strip()
     return float(value) if value else None
@@ -94,6 +181,8 @@ def main():
             errors.append(f"news.csv line {i}: duplicate url")
         urls.add(row["url"])
 
+    pending = check_pending(out, errors)
+
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
@@ -101,12 +190,13 @@ def main():
     out["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out["targets"] = {"organizations": 24, "contacts": 24}
     print(f"ok: {len(out['companies'])} organizations, {len(out['investments'])} investments, {len(out['news'])} news items")
+    print(f"review queue: {len(pending['news'])} news items, {len(pending['investments'])} investments waiting")
     if "--check" in sys.argv:
         return
     payload = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "_data.html").write_text("<script>window.DASH_DATA = " + payload + ";</script>\n", encoding="utf-8")
+    (ROOT / "agent" / "REVIEW_QUEUE.md").write_text(queue_markdown(pending), encoding="utf-8")
 
 
 if __name__ == "__main__":
     main()
-
