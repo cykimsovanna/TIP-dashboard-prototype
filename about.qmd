@@ -213,9 +213,9 @@ HTML 查證表單要求完成上述五個面向的確認，方可核准該筆資
       document.querySelectorAll(".navbar .nav-link").forEach(function (link) {
         var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
         var name = path.split("/").pop();
-        var key = name === "index.html" || name === "index.qmd" ? "dashboard" :
-                  name === "about.html" || name === "about.qmd" ? "method" :
-                  name === "team.html" || name === "team.qmd" ? "team" : null;
+        var key = name === "index.html" || name === "index.qmd" || name === "" || name === "." ? "dashboard" :
+          name === "about.html" || name === "about.qmd" ? "method" :
+          name === "team.html" || name === "team.qmd" ? "team" : null;
         var label = link.querySelector(".menu-text");
         if (key && label) label.textContent = text[key];
       });
