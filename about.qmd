@@ -194,8 +194,8 @@ HTML 查證表單要求完成上述五個面向的確認，方可核准該筆資
     var zh = document.getElementById("tip-method-zh");
     if (!control || !en || !zh) return;
     var labels = {
-      en: { title: "Methods and Data", brand: "Taiwan Science and Technology Park in US: Houston setup resources", dashboard: "Dashboard", method: "Methods and Data", team: "Team" },
-      zh: { title: "方法與資料", brand: "美國產業園區設廠服務資源儀表板（休士頓）", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
+      en: { title: "Methods and Data", brand: "Taiwan Industrial Park Information Portal", dashboard: "Dashboard", method: "Methods and Data", team: "Team" },
+      zh: { title: "方法與資料", brand: "美國產業園區資訊平台", dashboard: "儀表板", method: "方法與資料", team: "研究團隊" }
     };
     function setLanguage(value) {
       var lang = value === "zh" ? "zh" : "en";

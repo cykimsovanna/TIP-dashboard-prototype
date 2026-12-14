@@ -10,7 +10,7 @@ project:
     - assets/**
 
 website:
-  title: "Taiwan Industrial Park in US"
+  title: "Taiwan Industrial Park Information Portal"
   navbar:
     logo: assets/flags.svg
     logo-alt: "Flags of Taiwan, the United States and Texas"
