@@ -8,3 +8,99 @@
 body { font-family: "Inter", "Noto Sans TC", "Segoe UI", "Microsoft JhengHei", Arial, sans-serif; }
 .navbar .navbar-logo { max-height: 26px; height: 26px; width: auto; margin-right: 6px; }
 .navbar #quarto-search .aa-DetachedSearchButton, .navbar #quarto-search .aa-DetachedSearchButtonIcon, .navbar #quarto-search .aa-DetachedSearchButtonIcon svg, .navbar #quarto-search svg { color: #FFFFFF !important; fill: #FFFFFF !important; opacity: 1 !important; }
+
+/* Team page */
+
+.team-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 0 30px;
+}
+
+/* Shared profile styling */
+
+.team-profile {
+  background: #F1F5F9;
+  border-top: 3px solid #0C2340;
+  border-radius: 6px;
+  padding: 24px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.team-identity {
+  text-align: center;
+}
+
+.team-profile .team-portrait {
+  display: block;
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+  margin: 0 auto 16px;
+}
+
+.team-profile h3 {
+  color: #0C2340;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  border: 0;
+}
+
+.team-identity p {
+  color: #55627A;
+  font-size: 0.9rem;
+}
+
+.team-bio {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.team-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.team-bio a {
+  color: #1F5FA8;
+}
+
+/* Faculty lead: full-width horizontal panel */
+
+.team-lead {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+/* Research team: three equal panels */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.team-grid .team-identity {
+  margin-bottom: 20px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-lead {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

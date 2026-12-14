@@ -4,14 +4,14 @@
     "href": "about.html",
     "title": "Method and data",
     "section": "",
-    "text": "A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs."
+    "text": "EN\n    繁中"
   },
   {
     "objectID": "about.html#what-this-site-is",
     "href": "about.html#what-this-site-is",
     "title": "Method and data",
-    "section": "",
-    "text": "A working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs."
+    "section": "What this site is",
+    "text": "What this site is\nA working prototype of an information dashboard for Taiwanese companies planning a plant or branch in the Taiwan Industrial Park in US (美國產業園區), starting with Texas. The initiative is led by TEEMA (Taiwan Electrical and Electronic Manufacturers’ Association), implemented by MIRDC (Metal Industries Research & Development Centre), and partly funded by the Bureau of Industrial Parks, Ministry of Economic Affairs."
   },
   {
     "objectID": "about.html#where-the-data-comes-from",
@@ -54,5 +54,75 @@
     "title": "Method and data",
     "section": "Nine service areas",
     "text": "Nine service areas\nThe dashboard shows the current number of organizations next to each area.\n\nGovernment investment promotion\nLegal, accounting and tax\nIndustrial real estate and parks\nEngineering design and construction\nInfrastructure and environmental\nTalent and manufacturing technology\nLogistics, customs and finance\nLocal economic development organizations\nTaiwan offices and Taiwanese business groups"
+  },
+  {
+    "objectID": "team.html",
+    "href": "team.html",
+    "title": "Team",
+    "section": "",
+    "text": "Karl Ho, Ph.D.\nFaculty Lead\n\n\n\nKarl Ho, Ph.D. is AI Pedagogy Fellow and Professor of Instruction in the School of Economic, Political and Policy Sciences at the University of Texas at Dallas. He is the Director of the UTD Taiwan Studies Initiative, under which the projects of Taiwan Research Academy and Data Analytics Colloquium are supported.\nHe is co-founder of the UTD Social Data Analytics and Research (SDAR) program. His teaching and research focus on Data Science and AI, Taiwan and Hong Kong public opinion and elections, and political economy in East Asia.\nHe is the recipient of the best paper award from the American Political Science Association Conference Group of Taiwan Studies. He is co-editor of the book Taiwan: Environmental, Political and Social Issues and the author of chapters in multiple books including The Taiwan Voter, Taiwan’s Political Re-Alignment and Diplomatic Challenges and The Maturation of a Mini-Dragon: Seventy Years of the Republic of China on Taiwan.\nHis peer-reviewed articles appear in journals such as Asian Affairs, Asian Politics & Policy, Asian Survey, Electoral Studies, Human Rights Quarterly, Journal of African and Asian Studies, Journal of Electoral Studies, Journal of Information Technology and Politics and Social Science Quarterly.\n\n\n\n\n\n\n\nKimsovanna, Chakrayuddh\nProject Manager\n\n\n\nChakrayuddh Kimsovanna is a graduate student currently completing his M.S. in Social Data Analytics and Research at the University of Texas at Dallas, where he also earned his B.S. in Economics. His research interests primarily concern political economy, development economics, and public policy.\nThroughout his graduate studies and under the mentorship of Dr. Ho, he has gained a better understanding of how data can be collected and used in research. He has also applied these skills to develop websites showcasing his research projects and is eager to put what he has learned into practice in the real world.\n\n\n\n\n\n\nHuang, Shao-Kang\nResearch Team\n\n\n\nHuang, Shao-Kang is a dual master’s student in Social Data Analytics at the University of Texas at Dallas and Data Science at National Chung Hsing University, Taiwan. His research covers medical image analysis and weather prediction.\nOn this project he leads data collection for Taiwan agencies and government investment promotion, and reviews the Chinese-language content.\n\n\n\n\n\n\nSusan Mohammad\nResearch Team\n\n\n\nA data-driven process engineering and business transformation professional with a recent Master’s degree in Economics from the University of Texas at Dallas (UTD). With AWS AI Practitioner and Lean Six Sigma Black Belt certifications, she brings expertise in data analysis, process optimization, and root-cause analysis.\nExperienced in translating complex business data into actionable insights, identifying operational inefficiencies, and supporting data-informed decision-making. Combines analytical thinking and business knowledge to drive process improvement, automation opportunities, and measurable organizational outcomes."
+  },
+  {
+    "objectID": "team.html#project-team",
+    "href": "team.html#project-team",
+    "title": "Team",
+    "section": "",
+    "text": "Faculty Lead\nKarl Ho, Ph.D. is AI Pedagogy Fellow and Professor of Instruction in the School of Economic, Political and Policy Sciences at the University of Texas at Dallas. He is the Director of the UTD Taiwan Studies Initiative, under which the projects of Taiwan Research Academy and Data Analytics Colloquium are supported.\nHe is co-founder of the UTD Social Data Analytics and Research (SDAR) program. His teaching and research focus on Data Science and AI, Taiwan and Hong Kong public opinion and elections, and political economy in East Asia.\nHe is the recipient of the best paper award from the American Political Science Association Conference Group of Taiwan Studies. He is co-editor of the book Taiwan: Environmental, Political and Social Issues and the author of chapters in multiple books including The Taiwan Voter, Taiwan’s Political Re-Alignment and Diplomatic Challenges and The Maturation of a Mini-Dragon: Seventy Years of the Republic of China on Taiwan.\nHis peer-reviewed articles appear in journals such as Asian Affairs, Asian Politics & Policy, Asian Survey, Electoral Studies, Human Rights Quarterly, Journal of African and Asian Studies, Journal of Electoral Studies, Journal of Information Technology and Politics and Social Science Quarterly.\n\n\n\n\n\n\n\n\n\nResearch Team\nHuang, Shao-Kang is a dual master’s student in Social Data Analytics at the University of Texas at Dallas and Data Science at National Chung Hsing University, Taiwan. His research covers medical image analysis and weather prediction.\nOn this project he leads data collection for Taiwan agencies and government investment promotion, and reviews the Chinese-language content.\n\n\n\n\n\n\n\n\n\n\n\nProject Manager\nChakrayuddh Kimsovanna is a graduate student currently completing his M.S. in Social Data Analytics and Research at the University of Texas at Dallas, where he also earned his B.S. in Economics. His research interests primarily concern political economy, development economics, and public policy.\nThroughout his graduate studies and under the mentorship of Dr. Ho, he has gained a better understanding of how data can be collected and used in research. He has also applied these skills to develop websites showcasing his research projects and is eager to put what he has learned into practice in the real world.\n\n\n\n\n\n\n\n\n\nResearch Team\nA data-driven process engineering and business transformation professional with a recent Master’s degree in Economics from the University of Texas at Dallas (UTD). With AWS AI Practitioner and Lean Six Sigma Black Belt certifications, she brings expertise in data analysis, process optimization, and root-cause analysis.\nExperienced in translating complex business data into actionable insights, identifying operational inefficiencies, and supporting data-informed decision-making. Combines analytical thinking and business knowledge to drive process improvement, automation opportunities, and measurable organizational outcomes."
+  },
+  {
+    "objectID": "about.html#how-new-data-is-added",
+    "href": "about.html#how-new-data-is-added",
+    "title": "Method and data",
+    "section": "How new data is added",
+    "text": "How new data is added\nNew news items and investments follow an “AI proposes, a person verifies” workflow.\n\nPropose. An AI search looks for new reports, opens each page, and puts candidate rows in a review queue. The queue is not shown on this site, and the AI cannot add anything to the dashboard.\nCheck. A team member signs in, opens each source, and compares the row with the page (date, place, amount).\nApprove or reject. The team member approves the row, or rejects it with a reason. The reviewer’s name and the decision are recorded.\nPublish. Approved rows move into the dashboard data. An automatic check confirms the data files are valid before the site is rebuilt.\n\nThis workflow was tested with one round in December 2026. For now a team member starts each AI search by hand. Running it automatically on a schedule is planned and not yet turned on."
+  },
+  {
+    "objectID": "about.html#what-this-site-is-zh",
+    "href": "about.html#what-this-site-is-zh",
+    "title": "Method and data",
+    "section": "本網站簡介",
+    "text": "本網站簡介\n本網站為資訊儀表板的可運作原型，旨在協助規劃赴美國產業園區設廠或設立據點的台灣企業，初期以德州為主。本計畫由台灣區電機電子工業同業公會（TEEMA，簡稱電電公會）主導，金屬工業研究發展中心（MIRDC，簡稱金屬中心）執行，並由經濟部產業園區管理局提供部分經費補助。"
+  },
+  {
+    "objectID": "about.html#where-the-data-comes-from-zh",
+    "href": "about.html#where-the-data-comes-from-zh",
+    "title": "Method and data",
+    "section": "資料來源",
+    "text": "資料來源\n\n\n\n\n\n\n\n資料集\n來源\n\n\n\n\n服務機構\n金屬中心初版調查名單及透過搜尋找到的機構，再查閱各機構的官方網站\n\n\n台商投資\n政府新聞稿、經濟發展組織及新聞報導，每筆資料均附來源連結\n\n\n新聞\n公開新聞報導及官方網頁，每則均附來源連結"
+  },
+  {
+    "objectID": "about.html#how-records-are-verified-zh",
+    "href": "about.html#how-records-are-verified-zh",
+    "title": "Method and data",
+    "section": "資料查證方式",
+    "text": "資料查證方式\n每筆資料均由研究團隊成員進行查核。\n\n團隊成員開啟機構的官方網站、原始新聞稿或新聞報導。\n依據該網頁記錄地址、一般聯絡電話、一般聯絡電子郵件、來源連結及查核日期。\n若網頁無法開啟或未提供某項資訊，該欄位保留空白，不憑記憶或其他網站補填。\n網頁能佐證的資料標示為 已查證；否則維持 待查證。\n\nAI 工具用於搜尋候選資料來源及草擬文字，不用於資料查證。\n聯絡資訊可能隨時間變動。每筆資料均保留最近一次查核日期，並應定期重新查核。"
+  },
+  {
+    "objectID": "about.html#how-new-data-is-added-zh",
+    "href": "about.html#how-new-data-is-added-zh",
+    "title": "Method and data",
+    "section": "新資料如何加入",
+    "text": "新資料如何加入\n新的新聞與投資資料採用「AI 提案、人工查證」的流程。\n\n提案。 AI 搜尋新的報導、開啟每個頁面，將候選資料放入待審核清單。待審核清單不會顯示在本網站，AI 也無法直接將資料加入儀表板。\n核對。 團隊成員登入後開啟每個來源，對照日期、地點、金額是否與頁面一致。\n核准或退回。 團隊成員核准該筆資料，或註明原因退回。審核者姓名與決定均留下紀錄。\n發布。 核准的資料移入儀表板資料，並在網站重新產生前由自動檢查確認資料檔格式正確。\n\n此流程已於 2026 年 12 月實際測試一輪。目前每次 AI 搜尋由團隊成員手動啟動；依排程自動執行為規劃中的功能，尚未啟用。"
+  },
+  {
+    "objectID": "about.html#how-to-read-the-directory-zh",
+    "href": "about.html#how-to-read-the-directory-zh",
+    "title": "Method and data",
+    "section": "如何使用服務機構名錄",
+    "text": "如何使用服務機構名錄\n\n已查證：已透過機構官方網頁確認地址、一般聯絡電話或電子郵件，以及網站，並記錄來源網頁及查核日期。\n待查證：目前尚無法透過網頁確認該筆資料，其地圖位置可能僅為概略位置。\n中文服務：僅在機構網站明確提供相關資訊時標示為「yes」（是），否則標示為「Need inquiry」（需洽詢）。\nL1 至 L5 為金屬中心的合作進度分級：L1 初步盤查、L2 取得聯絡窗口、L3 完成訪談、L4 建立轉介機制、L5 促成設廠。目前所有機構均為 L1，因尚未進行訪談。\n列入名錄僅代表屬於本次調查範圍，不代表已確認合作或獲得推薦背書。"
+  },
+  {
+    "objectID": "about.html#public-data-and-member-data-zh",
+    "href": "about.html#public-data-and-member-data-zh",
+    "title": "Method and data",
+    "section": "公開資料與會員資料",
+    "text": "公開資料與會員資料\n本網站及其儲存庫僅保存一般資料，包括機構名稱、服務領域、辦公地點及機構層級的聯絡資訊。不記錄個人姓名、個人電話或個人電子郵件地址。具名聯絡窗口、訪談紀錄及轉介狀態屬於會員資料，另行保存，不在此公開。"
+  },
+  {
+    "objectID": "about.html#nine-service-areas-zh",
+    "href": "about.html#nine-service-areas-zh",
+    "title": "Method and data",
+    "section": "九大服務領域",
+    "text": "九大服務領域\n儀表板在各服務領域旁顯示目前收錄的機構數量。\n\n政府招商與投資\n法律、會計與稅務\n工業地產與園區開發\n工程設計與建廠施工\n基礎設施與環境合規\n人才與製造技術\n物流、通關及金融服務\n地方經濟發展組織\n台灣駐外單位與台商組織"
   }
 ]

@@ -1,0 +1,105 @@
+---
+title: "Team"
+page-layout: full
+toc: false
+---
+
+::: {.team-container}
+
+:::: {.team-profile .team-lead}
+
+::: {.team-identity}
+
+![](assets/team/karl-ho.png){.team-portrait}
+
+### Karl Ho, Ph.D.
+
+**Faculty Lead**
+
+:::
+
+::: {.team-bio}
+
+Karl Ho, Ph.D. is AI Pedagogy Fellow and Professor of Instruction in the School of Economic, Political and Policy Sciences at the University of Texas at Dallas. He is the Director of the [UTD Taiwan Studies Initiative](https://epps.utdallas.edu/taiwan/), under which the projects of [Taiwan Research Academy](https://epps.utdallas.edu/taiwan/taiwan-research-academy/) and [Data Analytics Colloquium](https://www.dacolloquium.com/) are supported.
+
+He is co-founder of the [UTD Social Data Analytics and Research (SDAR) program](https://epps.utdallas.edu/about/programs/cyber-big-data-analytics/master-of-science-in-social-data-analytics-and-research/). His teaching and research focus on Data Science and AI, Taiwan and Hong Kong public opinion and elections, and political economy in East Asia.
+
+He is the recipient of the best paper award from the American Political Science Association Conference Group of Taiwan Studies. He is co-editor of the book *Taiwan: Environmental, Political and Social Issues* and the author of chapters in multiple books including *The Taiwan Voter*, *Taiwan's Political Re-Alignment and Diplomatic Challenges* and *The Maturation of a Mini-Dragon: Seventy Years of the Republic of China on Taiwan*.
+
+His peer-reviewed articles appear in journals such as *Asian Affairs*, *Asian Politics & Policy*, *Asian Survey*, *Electoral Studies*, *Human Rights Quarterly*, *Journal of African and Asian Studies*, *Journal of Electoral Studies*, *Journal of Information Technology and Politics* and *Social Science Quarterly*.
+
+:::
+
+::::
+
+::::: {.team-grid}
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/chakrayuddh-kimsovanna.jpg){.team-portrait}
+
+### Kimsovanna, Chakrayuddh
+
+**Project Manager**
+
+:::
+
+::: {.team-bio}
+
+Chakrayuddh Kimsovanna is a graduate student currently completing his M.S. in Social Data Analytics and Research at the University of Texas at Dallas, where he also earned his B.S. in Economics. His research interests primarily concern political economy, development economics, and public policy.
+
+Throughout his graduate studies and under the mentorship of Dr. Ho, he has gained a better understanding of how data can be collected and used in research. He has also applied these skills to develop websites showcasing his research projects and is eager to put what he has learned into practice in the real world.
+
+:::
+
+::::
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/huang-shao-kang.jpg){.team-portrait}
+
+### Huang, Shao-Kang
+
+**Research Team**
+
+:::
+
+::: {.team-bio}
+
+Huang, Shao-Kang is a dual master's student in Social Data Analytics at the University of Texas at Dallas and Data Science at National Chung Hsing University, Taiwan. His research covers medical image analysis and weather prediction.
+
+On this project he leads data collection for Taiwan agencies and government investment promotion, and reviews the Chinese-language content.
+
+:::
+
+::::
+
+:::: {.team-profile}
+
+::: {.team-identity}
+
+![](assets/team/susan-mohammad.jpg){.team-portrait}
+
+### Susan Mohammad
+
+**Research Team**
+
+:::
+
+::: {.team-bio}
+
+A data-driven process engineering and business transformation professional with a recent Master's degree in Economics from the University of Texas at Dallas (UTD). With AWS AI Practitioner and Lean Six Sigma Black Belt certifications, she brings expertise in data analysis, process optimization, and root-cause analysis.
+
+Experienced in translating complex business data into actionable insights, identifying operational inefficiencies, and supporting data-informed decision-making. Combines analytical thinking and business knowledge to drive process improvement, automation opportunities, and measurable organizational outcomes.
+
+:::
+
+::::
+
+:::::
+
+:::

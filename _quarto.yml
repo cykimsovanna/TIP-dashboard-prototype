@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - about.qmd
+    - team.qmd
   resources:
     - assets/**
 
@@ -17,7 +18,9 @@ website:
       - href: index.qmd
         text: Dashboard
       - href: about.qmd
-        text: Method and data
+        text: Methods and Data
+      - href: team.qmd
+        text: Team
 
 format:
   html:
